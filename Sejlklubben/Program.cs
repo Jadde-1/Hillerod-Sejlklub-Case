@@ -1,7 +1,7 @@
 ﻿
-public class Main
+public class Program
 {
-    public static void main(string[] args)
+    public static void Main(string[] args)
     {
         UI ui = new UI();
     }
