@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Sejlklubben.engine;
 
-internal class Engine
+public class Engine
 {
 }
 

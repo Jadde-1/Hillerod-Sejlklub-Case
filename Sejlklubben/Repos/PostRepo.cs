@@ -2,9 +2,9 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Sejlklubben.Repos
+namespace Sejlklubben.Repos;
+
+public class PostRepo
 {
-    internal class PostRepo
-    {
-    }
 }
+

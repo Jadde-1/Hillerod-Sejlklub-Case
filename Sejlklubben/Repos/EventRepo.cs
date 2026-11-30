@@ -2,9 +2,9 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Sejlklubben.Repos
-{
-    internal class EventRepo
+namespace Sejlklubben.Repos;
+
+public class EventRepo
 {
 }
-}
+
