@@ -2,9 +2,9 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Sejlklubben.Models
-{
-    internal class Event
+namespace Sejlklubben.Models;
+
+public class Event
 {
 }
-}
+

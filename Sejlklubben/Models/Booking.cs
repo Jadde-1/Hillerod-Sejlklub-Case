@@ -2,9 +2,9 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Sejlklubben.Models
+namespace Sejlklubben.Models;
+
+public class Booking
 {
-    internal class Booking
-    {
-    }
 }
+

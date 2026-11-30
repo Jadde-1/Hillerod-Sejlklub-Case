@@ -2,8 +2,8 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Sejlklubben.Models
-{
+namespace Sejlklubben.Models;
+
     public class Post
     {
         private int _id;
@@ -32,4 +32,5 @@ namespace Sejlklubben.Models
             return $"Id: {_id}, Header: {_header}, Post Date: {_postdate}, Member: {_member}";
         }
     }
-}
+
+

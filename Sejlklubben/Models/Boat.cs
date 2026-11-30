@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Sejlklubben.Models;
 
-internal class Boat
+public class Boat
 {
 }
 

@@ -3,8 +3,9 @@ using System.Collections.Generic;
 using System.Text;
 
 
-    public class UI
-    {
+public class UI
+{
 
-    }
+
+}
 
