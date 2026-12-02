@@ -13,17 +13,26 @@ namespace Sejlklubben.Models
 
         public void AddNewPost(Post post)
         {
+            if (post == null)
+            {
+                throw new ArgumentNullException(
+                    nameof(post),
+                    "Post må ikke være null");
+            }
+
             _posts.Add(post);
         }
-
         public void RemovePost(int id)
         {
             Post post = GetById(id);
 
-            if (post != null)
+            if (post == null)
             {
-                _posts.Remove(post);
+                throw new InvalidOperationException(
+                    $"Post med ID {id} findes ikke");
             }
+
+            _posts.Remove(post);
         }
         public List<Post> GetAll()
         {
@@ -31,7 +40,15 @@ namespace Sejlklubben.Models
         }
         public Post GetById(int id)
         {
-            return _posts.Find(post => post.Id == id);
+            Post post = _posts.Find(post => post.Id == id);
+
+            if (post == null)
+            {
+                throw new InvalidOperationException(
+                    $"Post med ID {id} findes ikke");
+            }
+
+            return post;
         }
         public override string ToString()
         {
@@ -39,5 +56,6 @@ namespace Sejlklubben.Models
         }
     }
 }
+
 
 
