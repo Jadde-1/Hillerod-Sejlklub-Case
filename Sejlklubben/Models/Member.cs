@@ -128,12 +128,10 @@ public class Member
         if (email.Length - email.LastIndexOf('.') >= 2 // Checks if there are at lease two letter after the . fx .dk .com
         && (email.LastIndexOf('.') - email.IndexOf('@') >= 2) // Checks if there are space between the @ & . fx @food.com
         && char.IsLetterOrDigit(email[0]) && char.IsLetterOrDigit(email[1]) // Check is there are at lease two letters or nums in the front of the email
-        && email.IndexOf('.') != email.LastIndexOf('.') && email.IndexOf('@') != email.LastIndexOf('@')) //checks they are in the correct order @ then.
+        && email.IndexOf('@') == email.LastIndexOf('@')) //checks they are in the correct order @ then.
         { // If the email follow the pattern we approve the email.
             return true;
         }
-
-
         return false;
     }
     // Simpler email validator: https://code-maze.com/csharp-validate-email-address/
