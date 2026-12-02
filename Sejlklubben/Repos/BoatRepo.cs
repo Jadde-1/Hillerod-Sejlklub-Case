@@ -7,5 +7,94 @@ namespace Sejlklubben.Repos;
 
 public class BoatRepo
 {
+    private List<Boat> _boats;
+    public BoatRepo()
+    {
+        _boats = new();
+    }
+
+    public void AddNewBoat(Boat boat)
+    {
+        if (!_boats.Contains(boat))
+        {
+            _boats.Add(boat);
+        } else
+        {
+            throw new ArgumentException("Boat is already in repo");
+        }
+    }
+
+    public void RemoveBoat(string SailNr)
+    {
+        Boat boat = _boats.FirstOrDefault(x => x.SailNumber == SailNr);
+        if (boat != null)
+        {
+            _boats.Remove(boat);
+        }
+        else { throw new ArgumentException("Boat is not in repo"); }
+    }
+
+    public List<Boat> GetAll()
+    {
+        return _boats;
+    }
+
+    public Boat GetByNr(string SailNr)
+    {
+        Boat boat = _boats.FirstOrDefault(x => x.SailNumber == SailNr);
+        if (boat != null)
+        {
+            return boat;
+        } else { throw new ArgumentException("Boat is not in repo"); }
+    }
+
+    public void FixedBoat(string SailNr, int id)
+    {
+        Boat boat = _boats.FirstOrDefault(x => x.SailNumber == SailNr);
+        if (boat != null)
+        {
+            boat.Fixed(id);
+        }
+        else { throw new ArgumentException("Boat is not in repo"); }
+    }
+
+    public List<Repair> GetAllRepairs(string SailNr)
+    {
+        Boat boat = _boats.FirstOrDefault(x => x.SailNumber == SailNr);
+        List<Repair> repairs = new();
+        if (boat != null)
+        {
+            repairs = boat.GetMaintenenceLog();
+        }
+        else { throw new ArgumentException("Boat is not in repo"); }
+
+        return repairs;
+    }
+    public List<Repair> GetAllNonResolved(string SailNr)
+    {
+        Boat boat = _boats.FirstOrDefault(x => x.SailNumber == SailNr);
+        List<Repair> repairs = new();
+        List<Repair> nonResolved = new();
+        if (boat != null)
+        {
+            repairs = boat.GetMaintenenceLog();
+            foreach (Repair repair in repairs) 
+            {
+                if(repair.IsFixed == false) 
+                {
+                    nonResolved.Add(repair);
+                }
+            }
+        }
+        else { throw new ArgumentException("Boat is not in repo"); }
+
+        return nonResolved;
+    }
+
+    public override string ToString()
+    {
+        return string.Join("\r\n", _boats);
+    }
+
 }
 

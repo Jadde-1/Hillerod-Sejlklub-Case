@@ -6,5 +6,60 @@ namespace Sejlklubben.Models;
 
 public class Boat
 {
+    private string _sailNumber;
+    private string _name;
+    private string _motor;
+    private int _boatLength;
+    private int _constructionYear;
+    private List<Repair> _maintenenceLog;
+    public enum BoatType { Sailboat, Jetski, Yacht, FishingBoat}
+    private BoatType _type;
+
+    public Boat(string sailNumber, string name, string motor, int boatLength, int constructionYear, BoatType type)
+    {
+        _sailNumber = sailNumber;
+        _name = name;
+        _motor = motor;
+        _boatLength = boatLength;
+        _constructionYear = constructionYear;
+        _type = type;
+        _maintenenceLog = new();
+    }
+
+    public string SailNumber { get { return _sailNumber; } }
+    public string Name { get { return _name; } }
+    public string Motor { get { return _motor; } }
+    public int BoatLength { get { return _boatLength; } }
+    public int ConstructionYear { get { return _constructionYear; } }
+    public BoatType Type { get { return _type; } }
+
+    public void NewRepair(string description)
+    {
+        Repair repair = new Repair(description);
+        _maintenenceLog.Add(repair);
+    }
+
+    public List<Repair> GetMaintenenceLog()
+    {
+        return _maintenenceLog;
+    }
+
+    public void Fixed(int id)
+    {
+        Repair repair = _maintenenceLog.FirstOrDefault(x => x.Id == id);
+        if (repair != null)
+        {
+            repair.Fixed();
+        } else
+        {
+            throw new ArgumentOutOfRangeException("Repair with this ID does not exist");
+        }
+    }
+
+    public override string ToString()
+    {
+        return $"Sail Number: {_sailNumber}, Name: {_name}, Motor: {_motor}, Boat Length: {_boatLength}, Construction year: {_constructionYear}, Type: {_type}";
+    }
+
 }
 
