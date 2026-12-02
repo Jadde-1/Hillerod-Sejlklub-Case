@@ -6,19 +6,20 @@ namespace Sejlklubben.Models;
 
     public class Post
     {
+    private static int id;
         private int _id;
         private string _header;
         private Member _member;
         private string _text;
         private DateTime _postdate;
 
-        public Post(int id, string header, string text, DateTime postdate, Member member)
+        public Post(string header, string text, Member member)
         {
-            _id = id;
+            _id = id++;
             _header = header;
             _member = member;
             _text = text;
-            _postdate = postdate;
+            _postdate = DateTime.Now;
         }
 
         public int Id => _id;
