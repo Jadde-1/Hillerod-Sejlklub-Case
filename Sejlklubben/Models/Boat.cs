@@ -14,6 +14,7 @@ public class Boat
     private List<Repair> _maintenenceLog;
     public enum BoatType { Sailboat, Jetski, Yacht, FishingBoat}
     private BoatType _type;
+    private bool _isAtBay;
 
     public Boat(string sailNumber, string name, string motor, int boatLength, int constructionYear, BoatType type)
     {
@@ -24,6 +25,7 @@ public class Boat
         _constructionYear = constructionYear;
         _type = type;
         _maintenenceLog = new();
+        _isAtBay = true;
     }
 
     public string SailNumber { get { return _sailNumber; } }
@@ -32,6 +34,7 @@ public class Boat
     public int BoatLength { get { return _boatLength; } }
     public int ConstructionYear { get { return _constructionYear; } }
     public BoatType Type { get { return _type; } }
+    public bool IsAtBay {  get { return _isAtBay; } }
 
     public void NewRepair(string description)
     {
@@ -54,6 +57,16 @@ public class Boat
         {
             throw new ArgumentOutOfRangeException("Repair with this ID does not exist");
         }
+    }
+
+    public void HasReturned()
+    {
+        _isAtBay = true;
+    }
+
+    public void HasSetOff()
+    {
+        _isAtBay = false;
     }
 
     public override string ToString()
