@@ -40,7 +40,7 @@ namespace Sejlklubben.Models
         }
         public Post GetById(int id)
         {
-            Post post = _posts.Find(post => post.Id == id);
+            Post post = _posts.FirstOrDefault(post => post.Id == id);
 
             if (post == null)
             {
@@ -52,7 +52,7 @@ namespace Sejlklubben.Models
         }
         public override string ToString()
         {
-            return $"PostRepo contains {_posts.Count} posts";
+            return string.Join("\r\n", _posts);
         }
     }
 }
