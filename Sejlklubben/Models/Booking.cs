@@ -11,6 +11,7 @@ public class Booking
     private Member _member;
     private DateTime _startDate;
     private DateTime _endDate;
+    private DateTime _returnDate;
     private Boat _boat;
 
     public Booking(Member member, DateTime startDate,
@@ -28,6 +29,7 @@ public class Booking
     public DateTime StartDate => _startDate;
     public DateTime EndDate => _endDate;
     public Boat Boat => _boat;
+    public DateTime ReturnDate => _returnDate;
 
     public void SetStartDate(DateTime startDate)
     {
@@ -39,9 +41,19 @@ public class Booking
         _endDate = endDate;
     }
 
+    public void SetReturnDate(DateTime returnDate)
+    {
+        _returnDate = returnDate;
+    }
+
     public TimeSpan GetDuration()
     {
         return _endDate - _startDate;
+    }
+
+    public void ChangeBoat(Boat boat)
+    {
+        _boat = boat;
     }
 
     public override string ToString()
