@@ -3,6 +3,8 @@ using Sejlklubben.Repos;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Xml.Linq;
+using static Sejlklubben.Models.Boat;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Sejlklubben.engine;
@@ -10,11 +12,11 @@ namespace Sejlklubben.engine;
 public class Engine
 {
     
-    BoatRepo boatRepo = new BoatRepo();
-    BookingRepo bookingRepo = new BookingRepo();
-    EventRepo eventRepo = new EventRepo();
-    MemberRepo memberRepo = new MemberRepo();
-    PostRepo postRepo = new PostRepo();
+    public BoatRepo boatRepo = new BoatRepo();
+    public BookingRepo bookingRepo = new BookingRepo();
+    public EventRepo eventRepo = new EventRepo();
+    public MemberRepo memberRepo = new MemberRepo();
+    public PostRepo postRepo = new PostRepo();
 
 
 
@@ -36,6 +38,18 @@ public class Engine
         memberRepo.RemoveMember(id);  
     }
 
+
+    public void AddNewBoat(string sailNumber, string name, string motor, int boatLength, int constructionYear, Boat.BoatType type)
+    {
+        if (!string.IsNullOrEmpty(sailNumber) && !string.IsNullOrEmpty(name) && !string.IsNullOrEmpty(motor))
+        {
+            boatRepo.AddNewBoat(new Boat(sailNumber, name, motor, boatLength, constructionYear, type));
+        }
+        else
+        {
+            throw new NullReferenceException("One or more values are empty can not create boat");
+        }
+    }
 
 
 

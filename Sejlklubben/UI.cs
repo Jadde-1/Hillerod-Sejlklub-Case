@@ -14,13 +14,25 @@ public class UI
         while (true)
         {
             Console.WriteLine("== Menu ==");
-            Console.WriteLine("1.Member");
+            Console.WriteLine("1.Member data\r\n2.Boat data\r\n3.Booking\r\n4. Event\r\n5. Post");
             int.TryParse(Console.ReadLine(), out int choice);
 
             switch (choice)
             {
                 case 1:
-                    AddNewMember();
+                    MemberMenu();
+                    break;
+                case 2:
+                    BoatMenu();
+                    break;
+                case 3:
+                    BookingMenu();
+                    break;
+                case 4:
+                    EventMenu();
+                    break;
+                case 5:
+                    PostMenu();
                     break;
                 default:
                     Console.Clear();
@@ -30,6 +42,61 @@ public class UI
 
         }
     }
+
+   
+
+    private void BoatMenu()
+    {
+        throw new NotImplementedException();
+    }
+
+    private void BookingMenu()
+    {
+        throw new NotImplementedException();
+    }
+
+    private void EventMenu()
+    {
+        throw new NotImplementedException();
+    }
+
+    private void MemberMenu()
+    {
+        try
+        {
+            Console.WriteLine("1.Add new member\r\n2.Remove a member\r\n3.Get all accounts\r\n4. Get account by id\r\n5. Edit user");
+            int.TryParse(Console.ReadLine(), out int choice);
+
+            switch (choice)
+            {
+                case 1:
+                    AddNewMember();
+                    break;
+                case 2:
+                    //engine.memberRepo.RemoveMember(id);
+                    break;
+
+                default:
+                    Console.Clear();
+                    Console.WriteLine("Not a choice yet.");
+                    break;
+            }
+        }
+        catch (ArgumentException ex)
+        {
+        } 
+
+    }
+
+    private void PostMenu()
+    {
+        throw new NotImplementedException();
+    }
+
+
+
+
+
 
     private void AddNewMember()
     {
