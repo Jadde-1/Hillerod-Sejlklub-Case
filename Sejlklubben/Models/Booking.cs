@@ -44,6 +44,11 @@ public class Booking
         return _endDate - _startDate;
     }
 
+    public void ChangeBoat(Boat boat)
+    {
+        _boat = boat;
+    }
+
     public override string ToString()
     {
         return $"Booking ID: {_id}, Member: {_member}, " +
