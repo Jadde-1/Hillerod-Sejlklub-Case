@@ -39,12 +39,7 @@ public class MemberRepo
 
     public override string ToString()
     {
-        string memberString = "";
-        foreach (Member member in _members)
-        {
-            String.Join(member.ToString()+"\n\r", memberString);
-        }
-        return memberString;
+        return string.Join("\r\n", _members);
     }
 }
 
