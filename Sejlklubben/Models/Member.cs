@@ -44,7 +44,7 @@ public class Member
 
     // Getters
 
-    public int GetId { get { return _id; } }
+    public int Id { get { return _id; } }
 
 
     // Edit ----

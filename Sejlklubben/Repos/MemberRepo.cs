@@ -16,14 +16,14 @@ public class MemberRepo
 
     public void RemoveMember(int id)
     {
-        // For-loop neede since foreach cant handel the power of removal while running.
-        for (int i = 0; i < _members.Count; i++)
+        Member member = _members.FirstOrDefault(x => x.Id == id);
+
+        if (member != null)
         {
-            if (_members[i].GetId == id)
-            {
-                _members.RemoveAt(i);
-                break;
-            }
+            _members.Remove(member);
+        } else
+        {
+            throw new ArgumentException("No member with that id");
         }
     }
 
