@@ -6,5 +6,49 @@ namespace Sejlklubben.Models;
 
 public class Booking
 {
+    private static int _numbers;
+    private int _id;
+    private Member _member;
+    private DateTime _startDate;
+    private DateTime _endDate;
+    private Boat _boat;
+
+    public Booking(Member member, DateTime startDate,
+                   DateTime endDate, Boat boat)
+    {
+        _id = _numbers++;
+        _member = member;
+        _startDate = startDate;
+        _endDate = endDate;
+        _boat = boat;
+    }
+
+    public int Id => _id;
+    public Member Member => _member;
+    public DateTime StartDate => _startDate;
+    public DateTime EndDate => _endDate;
+    public Boat Boat => _boat;
+
+    public void SetStartDate(DateTime startDate)
+    {
+        _startDate = startDate;
+    }
+
+    public void SetEndDate(DateTime endDate)
+    {
+        _endDate = endDate;
+    }
+
+    public TimeSpan GetDuration()
+    {
+        return _endDate - _startDate;
+    }
+
+    public override string ToString()
+    {
+        return $"Booking ID: {_id}, Member: {_member}, " +
+               $"Start: {_startDate}, End: {_endDate}, Boat: {_boat}";
+    }
 }
+
 
