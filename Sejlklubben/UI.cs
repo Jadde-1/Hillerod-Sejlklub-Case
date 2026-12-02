@@ -7,12 +7,7 @@ using Sejlklubben.Repos;
 
 public class UI
 {
-    MemberRepo memberRepo = new MemberRepo();
-    public UI()
-    {
-
-        Run();
-    }
+    Engine engine = new Engine();
 
     public void Run()
     {
@@ -22,7 +17,7 @@ public class UI
             Console.WriteLine("1.Member");
             int.TryParse(Console.ReadLine(), out int choice);
 
-            switch(choice)
+            switch (choice)
             {
                 case 1:
                     AddNewMember();
@@ -49,7 +44,7 @@ public class UI
         string number = Console.ReadLine();
         Console.Clear();
         Member.Type type;
-        Console.WriteLine("1 - Owner \n\r2. - Worker \n\r3. - Sailor \n\rDefault. - Passenger \n\rChoose type of user: ");
+        Console.WriteLine("1 - Owner \n\r2. - Admin \n\r3. - Sailor \n\rDefault. - Passenger \n\rChoose type of user: ");
         int.TryParse(Console.ReadLine(), out int choice);
 
         switch (choice)
@@ -58,7 +53,7 @@ public class UI
                 type = Member.Type.Owner;
                 break;
             case 2:
-                type = Member.Type.Worker;
+                type = Member.Type.Admin;
                 break;
             case 3:
                 type = Member.Type.Sailor;
@@ -67,29 +62,25 @@ public class UI
                 type = Member.Type.Passenger;
                 break;
         }
-        // MOVE TO ENGINE
-        // We dont check for type since default is passenger so it always has one if you get this far.
-        if (!string.IsNullOrEmpty(name) && !string.IsNullOrEmpty(email) && !string.IsNullOrEmpty(number))
+
+        try
         {
-            try
-            {
-                memberRepo.AddNewMember(new Member(name, email, number, type));
-            } catch (ArgumentException ex)
-            {
-                Console.Clear();
-                Console.WriteLine(ex.Message);
-                Console.ReadKey();
-                Console.Clear();
-            }
-            catch (Exception ex)
-            {
-                {
-                    Console.WriteLine(ex.Message);
-                }
-
-            }
-
+            engine.AddNewUser(name, email, number, type);
         }
+        catch (ArgumentException ex)
+        {
+            Console.Clear();
+            Console.WriteLine(ex.Message);
+            Console.ReadKey();
+            Console.Clear();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+        }
+
+
+
 
     }
 

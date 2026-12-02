@@ -1,0 +1,18 @@
+title Hillerrød SejlKlub
+
+
+
+actor Bob
+
+Bob ->Program:New <Create>
+Program->Ui:New <Create>
+Ui -> Engine:New <Create>
+Engine -> MemberRepo: New <Create>
+
+alt Add Member
+Bob->Ui: Indput data(string,string,string)
+Ui->Engine: AddNewMember(string,string,string)
+Engine -> Member: New <Create>
+Engine->MemberRepo: Add member to repo
+end
+

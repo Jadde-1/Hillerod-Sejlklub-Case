@@ -14,7 +14,7 @@ public class Member
     private string _number = "";
     private DateTime _created;
 
-    public enum Type { Owner, Worker, Sailor, Passenger}
+    public enum Type { Owner, Admin, Sailor, Passenger}
     private Type _type;
 
     public Member(string name, string email, string number, Type type)
@@ -107,8 +107,7 @@ public class Member
         return true;
     }
 
-    // WRONG EMAIL HANDELING: we dont check if there if letter before the @
-    // witch should be required and also letters after the @ also minimum 2 chars.
+    
 
     private bool IsValidEmail(string email)
     {
