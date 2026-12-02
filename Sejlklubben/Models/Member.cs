@@ -36,8 +36,8 @@ public class Member
 
         _id = ID++;
         _name = name;
-        _email = RemoveSpacesFormMail(email);
-        _number = RemoveSpacesFormNum(number);
+        _email = RemoveSpacesMail(email);
+        _number = RemoveSpacesNum(number);
         _created = DateTime.Now;
         _type = type;
     }
@@ -77,7 +77,7 @@ public class Member
     {
         if (IsValidNumber(newNumber))
         {
-            _number = RemoveSpacesFormNum(newNumber);
+            _number = RemoveSpacesNum(newNumber);
         }
         else
         {
@@ -114,7 +114,7 @@ public class Member
     {
         // We remove any spaces if any.
         if (email == null) { return false; }
-        email = RemoveSpacesFormMail(email);
+        email = RemoveSpacesMail(email);
         // Here we can use IndexIf to find the first and last char of a type and compare the
         // placemnt so if there are more than one they wont be palces the same palce and we can handel it.
         // https://www.geeksforgeeks.org/c-sharp/c-sharp-string-indexof-method-set-1/
@@ -158,7 +158,7 @@ public class Member
         return true;
     }
 
-    private string RemoveSpacesFormNum(string number)
+    private string RemoveSpacesNum(string number)
     {
         string newNumber = "";
         for (int i = 0; i < number.Length; i++)
@@ -171,7 +171,7 @@ public class Member
         return newNumber;
     }
 
-    private string RemoveSpacesFormMail(string number)
+    private string RemoveSpacesMail(string number)
     {
         string newNumber = "";
         for (int i = 0; i < number.Length; i++)
