@@ -73,9 +73,12 @@ public class UI
                     AddNewMember();
                     break;
                 case 2:
-                    //engine.memberRepo.RemoveMember(id);
+                    engine.RemoveMember(GetIdFromUser());
                     break;
-
+                case 3:
+                    break;
+                case 4:
+                    break;
                 default:
                     Console.Clear();
                     Console.WriteLine("Not a choice yet.");
@@ -146,9 +149,13 @@ public class UI
             Console.WriteLine(ex.Message);
         }
 
+    }
 
 
-
+    private int GetIdFromUser()
+    {
+        int.TryParse(Console.ReadLine(), out int id);
+        return id;
     }
 
 }
