@@ -1,0 +1,145 @@
+﻿
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: lightblue;
+    color: darkblue;
+}
+
+/* Menu */
+header {
+    background-color: #000080;
+    color: lightblue;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+    header h2 {
+        margin: 0;
+    }
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+    nav a:hover {
+        color: white;
+    }
+
+/* Forside */
+.forside {
+    background-color: #dcecf1;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+    .forside h1 {
+        color: #000080;
+        font-size: 40px;
+    }
+
+    .forside p {
+        font-size: 18px;
+    }
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+    .logo img {
+        width: 70px;
+        height: auto;
+    }
+
+/* Billede */
+.billede {
+    text-align: center;
+    padding: 30px;
+}
+
+    .billede img {
+        width: 70%;
+        max-width: 700px;
+        border-radius: 8px;
+    }
+
+/* Om klubben */
+.om {
+    background-color: white;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+    .om h2 {
+        color: #000080;
+    }
+
+    .om p {
+        max-width: 600px;
+        margin: auto;
+        line-height: 1.6;
+    }
+
+/* Begivenheder */
+.begivenheder {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+    .begivenheder h2 {
+        color: #123b56;
+    }
+
+.begivenheder-overskrift {
+    text-align: center;
+}
+
+.kort {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+    .kort div {
+        background-color: white;
+        padding: 25px;
+        width: 200px;
+        border-radius: 8px;
+    }
+
+/* Footer */
+footer {
+    background-color: #000080;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+/* Mobil */
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 5px;
+    }
+
+    .forside h1 {
+        font-size: 30px;
+    }
+
+    .billede img {
+        width: 100%;
+    }
+}
