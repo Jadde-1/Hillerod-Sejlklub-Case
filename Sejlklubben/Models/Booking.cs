@@ -17,6 +17,10 @@ public class Booking
     public Booking(Member member, DateTime startDate,
                    DateTime endDate, Boat boat)
     {
+        if (!boat.IsSailable())
+        {
+            throw new InvalidOperationException("The boat is has repairs that needs to be fixed");
+        }
         _id = _numbers++;
         _member = member;
         _startDate = startDate;

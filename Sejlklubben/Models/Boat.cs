@@ -18,6 +18,10 @@ public class Boat
 
     public Boat(string sailNumber, string name, string motor, int boatLength, int constructionYear, BoatType type)
     {
+        if(sailNumber.Length >= 8)
+        {
+            throw new ArgumentOutOfRangeException("Sail number length too long");
+        }
         _sailNumber = sailNumber;
         _name = name;
         _motor = motor;
@@ -35,6 +39,20 @@ public class Boat
     public int ConstructionYear { get { return _constructionYear; } }
     public BoatType Type { get { return _type; } }
     public bool IsAtBay {  get { return _isAtBay; } }
+
+    public bool IsSailable()
+    {
+        bool isSailable = true;
+        foreach(Repair repair in _maintenenceLog)
+        {
+            if(repair.IsFixed == false)
+            {
+                isSailable = false;
+                break;
+            }
+        }
+        return isSailable;
+    }
 
     public void NewRepair(string description)
     {
