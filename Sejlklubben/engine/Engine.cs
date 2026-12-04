@@ -38,6 +38,19 @@ public class Engine
         memberRepo.RemoveMember(id);  
     }
 
+    public string GetAllMembers()
+    { // Makes the list into a string separated with a new line
+        return string.Join("\r\n", memberRepo.GetAll());
+    }
+
+    public string GetMemberById(int id)
+    {
+        return memberRepo.GetById(id).ToString();
+    }
+
+
+
+
 
     public void AddNewBoat(string sailNumber, string name, string motor, int boatLength, int constructionYear, Boat.BoatType type)
     {
@@ -51,7 +64,47 @@ public class Engine
         }
     }
 
+    public void RemoveBoat(string SailNr)
+    {
+        boatRepo.RemoveBoat(SailNr);
+    }
+
+    public string GetAllBoats()
+    {
+        return string.Join("\r\n", boatRepo.GetAll());
+    }
+
+    public string GetBoatById(string id)
+    {
+        return boatRepo.GetByNr(id).ToString();
+    }
+
+    public void FixedBoat(string sailNr, int id)
+    {
+        boatRepo.FixedBoat(sailNr, id);
+    }
+
+    public string GetAllRepairs(string SailNr)
+    {
+        return string.Join("", boatRepo.GetAllRepairs(SailNr).ToString());
+    }
+
+    public string GetAllNonResolvedRepairs(string SailNr)
+    {
+        return string.Join("", boatRepo.GetAllNonResolved(SailNr).ToString());
+    }
 
 
+
+
+    public void AddNewBooking(Member member, DateTime startDate, DateTime endDate, Boat boat)
+    {
+        bookingRepo.AddNewBooking(new Booking(member, startDate, endDate, boat));
+    }
+
+    public string GetBookings()
+    {
+
+    }
 }
 
