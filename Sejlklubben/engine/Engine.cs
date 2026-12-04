@@ -104,7 +104,22 @@ public class Engine
 
     public string GetBookings()
     {
+        return string.Join("\r\n", bookingRepo.GetBookings());
+    }
 
+    public void RemoveBooking(int id)
+    {
+        bookingRepo.RemoveBooking(id);
+    }
+
+    public string GetBookingById(int id)
+    {
+        return string.Join("\r\n", bookingRepo.GetBookingById(id).ToString());
+    }
+
+    public void SetNewBookingDates(int id, DateTime start, DateTime end)
+    {
+        bookingRepo.SetNewDates(id, start, end);
     }
 }
 
