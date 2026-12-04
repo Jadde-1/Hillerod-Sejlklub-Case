@@ -18,7 +18,7 @@ public class Engine
     private MemberRepo memberRepo = new MemberRepo();
     private PostRepo postRepo = new PostRepo();
 
-
+    //member methods
 
     public void AddNewUser(string name, string email, string number, Member.Type type)
     {
@@ -50,7 +50,7 @@ public class Engine
 
 
 
-
+    //Boat Methods
 
     public void AddNewBoat(string sailNumber, string name, string motor, int boatLength, int constructionYear, Boat.BoatType type)
     {
@@ -95,7 +95,7 @@ public class Engine
     }
 
 
-
+    //Booking Methods
 
     public void AddNewBooking(Member member, DateTime startDate, DateTime endDate, Boat boat)
     {
@@ -120,6 +120,40 @@ public class Engine
     public void SetNewBookingDates(int id, DateTime start, DateTime end)
     {
         bookingRepo.SetNewDates(id, start, end);
+    }
+
+    public void ChangeBookingBoat(int id, string boatNr)
+    {
+        Boat boat = boatRepo.GetByNr(boatNr);
+        bookingRepo.EditBookingBoat(id, boat);
+    }
+
+    //Post methods
+    public void AddNewPost(string header, string text, int id)
+    {
+        if (!string.IsNullOrEmpty(header) && !string.IsNullOrEmpty(text))
+        {
+            postRepo.AddNewPost(new Post(header, text, memberRepo.GetById(id)));
+        }
+        else
+        {
+            throw new NullReferenceException("One or more values are empty can not create post");
+        }
+    }
+
+    public void RemovePost(int id)
+    {
+        postRepo.RemovePost(id);
+    }
+
+    public string GetPosts()
+    {
+        return postRepo.ToString();
+    }
+
+    public string GetPostsById(int id)
+    {
+        return postRepo.GetById(id).ToString();
     }
 }
 
