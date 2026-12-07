@@ -81,7 +81,7 @@ public class UI
                     Console.WriteLine(engine.GetEventById(_intChoice));
                     break;
                 case 5:
-
+                    EditEvent();
                     break;
                 default:
                     Console.Clear();
@@ -92,6 +92,11 @@ public class UI
         catch (ArgumentException ex)
         {
         }
+    }
+
+    private void EditEvent()
+    {
+        throw new NotImplementedException();
     }
 
     private void MemberMenu()
@@ -118,7 +123,6 @@ public class UI
                     break;
                 case 5:
                     // EditUser
-                    Console.WriteLine("Not yet implemented");
                     EditMember();
                     break;
                 default:
@@ -138,21 +142,37 @@ public class UI
         try
         {
             Member memberChoice;
+            int.TryParse(Console.ReadLine(), out int id);
+            Console.WriteLine(engine.GetAllMembers());
+            Console.Write("Choice: ");
+            memberChoice = engine.GetMember(id);
 
             switch (_intChoice)
             {
                 case 1:
-                    memberChoice.EditName(newName);
+                    memberChoice.EditName(Console.ReadLine());
                     break;
                 case 2:
-
+                    memberChoice.EditEmail(Console.ReadLine());
                     break;
                 case 3:
+                    memberChoice.EditNumber(Console.ReadLine());
+                    break;
+                case 4:
+                    Console.WriteLine("Not implemented");
+                    // memberChoice.ChangePassword(currentPAssword, newPassWord);
                     break;
                 default:
                     Console.WriteLine("Not a valid choice.");
                     break;
             }
+        }
+        catch (ArgumentException ex)
+        {
+            Console.WriteLine(ex.Message);
+        } catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
         }
     }
 

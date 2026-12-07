@@ -50,7 +50,10 @@ public class Engine
         return memberRepo.GetById(id).ToString();
     }
 
-
+    public Member GetMember(int id)
+    {
+        return memberRepo.GetById(id);
+    }
 
     //Boat Methods
 
