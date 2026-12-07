@@ -10,6 +10,7 @@ public class Member
     public static int ID = 0;
     private int _id;
     private string _name = "";
+    private string _passwordHash = "";
     private string _email = "";
     private string _number = "";
     private DateTime _created;

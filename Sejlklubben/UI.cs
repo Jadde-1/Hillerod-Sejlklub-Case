@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Security.Cryptography;
 using System.Text;
 using Sejlklubben.engine;
 using Sejlklubben.Models;
@@ -59,7 +60,38 @@ public class UI
 
     private void EventMenu()
     {
-        throw new NotImplementedException();
+        try
+        {
+            Console.WriteLine("1.Add new event\r\n2.Remove an event\r\n3.Get all events\r\n4. Get event by id\r\n5. Edit event");
+            int.TryParse(Console.ReadLine(), out int choice);
+
+            switch (choice)
+            {
+                case 1:
+                    AddNewEvent();
+                    break;
+                case 2:
+                    engine.RemoveEvent(GetIdFromUser());
+                    break;
+                case 3:
+                    Console.WriteLine(engine.GetAllEvents());
+                    break;
+                case 4: // Add error handeling
+                    int.TryParse(Console.ReadLine(), out _intChoice);
+                    Console.WriteLine(engine.GetEventById(_intChoice));
+                    break;
+                case 5:
+
+                    break;
+                default:
+                    Console.Clear();
+                    Console.WriteLine("Not a choice yet.");
+                    break;
+            }
+        }
+        catch (ArgumentException ex)
+        {
+        }
     }
 
     private void MemberMenu()
@@ -72,7 +104,7 @@ public class UI
             switch (choice)
             {
                 case 1:
-                    AddNewMember();
+                    AddNewEvent();
                     break;
                 case 2:
                     engine.RemoveMember(GetIdFromUser());
@@ -83,6 +115,11 @@ public class UI
                 case 4: // Add error handeling
                     int.TryParse(Console.ReadLine(), out _intChoice);
                     Console.WriteLine(engine.GetMemberById(_intChoice));
+                    break;
+                case 5:
+                    // EditUser
+                    Console.WriteLine("Not yet implemented");
+                    EditMember();
                     break;
                 default:
                     Console.Clear();
@@ -96,6 +133,29 @@ public class UI
 
     }
 
+    private void EditMember()
+    {
+        try
+        {
+            Member memberChoice;
+
+            switch (_intChoice)
+            {
+                case 1:
+                    memberChoice.EditName(newName);
+                    break;
+                case 2:
+
+                    break;
+                case 3:
+                    break;
+                default:
+                    Console.WriteLine("Not a valid choice.");
+                    break;
+            }
+        }
+    }
+
     private void PostMenu()
     {
         throw new NotImplementedException();
@@ -106,7 +166,7 @@ public class UI
 
 
 
-    private void AddNewMember()
+    private void AddNewEvent()
     {
         Console.Clear();
         Console.WriteLine("Name of new user:");

@@ -10,15 +10,15 @@ public class SetUpFile
     public SetUpFile(Engine engine)
     {
         // Boat
-        engine.AddNewBoat(new Boat());
+        engine.AddNewBoat();
         //Booking
-        engine.AddNewBooking(new Booking());
+        engine.AddNewBooking();
         //Event
-        engine.AddNewEvent(new Event());
+        engine.AddNewEvent();
         //Member
-        engine.AddNewMember(new Member());
+        engine.AddNewMember();
         //Post
-        engine.AddNewPost(new Post());
+        engine.AddNewPost();
     }
 }
 
