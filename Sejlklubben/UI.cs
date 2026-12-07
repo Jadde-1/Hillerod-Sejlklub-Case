@@ -7,10 +7,12 @@ using Sejlklubben.Repos;
 
 public class UI
 {
-    Engine engine = new Engine();
-
+    private Engine engine = new Engine();
+    int _intChoice;
+    string _stringChoice = "";
     public void Run()
     {
+        SetUpFile setUp = new SetUpFile(engine);
         while (true)
         {
             Console.WriteLine("== Menu ==");
@@ -76,8 +78,11 @@ public class UI
                     engine.RemoveMember(GetIdFromUser());
                     break;
                 case 3:
+                    Console.WriteLine(engine.GetAllMembers());
                     break;
-                case 4:
+                case 4: // Add error handeling
+                    int.TryParse(Console.ReadLine(), out _intChoice);
+                    Console.WriteLine(engine.GetMemberById(_intChoice));
                     break;
                 default:
                     Console.Clear();
@@ -135,7 +140,7 @@ public class UI
 
         try
         {
-            engine.AddNewUser(name, email, number, type);
+            engine.AddNewMember(name, email, number, type);
         }
         catch (ArgumentException ex)
         {

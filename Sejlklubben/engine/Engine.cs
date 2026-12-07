@@ -19,9 +19,10 @@ public class Engine
     private MemberRepo memberRepo = new MemberRepo();
     private PostRepo postRepo = new PostRepo();
 
+
     //member methods
 
-    public void AddNewUser(string name, string email, string number, Member.Type type)
+    public void AddNewMember(string name, string email, string number, Member.Type type)
     {
         if (!string.IsNullOrEmpty(name) && !string.IsNullOrEmpty(email) && !string.IsNullOrEmpty(number))
         {
