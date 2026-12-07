@@ -16,17 +16,17 @@ public class SetUpFile
         );
 
         engine.AddNewMember(
-            "Peter Hansen",
-            "peter@example.com",
-            "12345678",
-            (Member.Type)0
+            "Liam Svendsen",
+            "Liam.s@example.com",
+            "23456789",
+            (Member.Type)3
         );
 
         engine.AddNewMember(
-            "Peter Hansen",
-            "peter@example.com",
-            "12345678",
-            (Member.Type)0
+            "Gert Andersen",
+            "GAndersen@example.com",
+            "34567890",
+            (Member.Type)4
         );
 
         // Boat

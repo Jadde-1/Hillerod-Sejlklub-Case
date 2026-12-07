@@ -16,8 +16,9 @@ public class UI
         SetUpFile setUp = new SetUpFile(engine);
         while (true)
         {
+            Console.Clear();
             Console.WriteLine("== Menu ==");
-            Console.WriteLine("1.Member data\r\n2.Boat data\r\n3.Booking\r\n4. Event\r\n5. Post");
+            Console.WriteLine("1.Member data\r\n2.Boat data\r\n3.Booking\r\n4.Event\r\n5.Post");
             int.TryParse(Console.ReadLine(), out int choice);
 
             switch (choice)
@@ -50,6 +51,49 @@ public class UI
 
     private void BoatMenu()
     {
+        try // Add issues counter on opening if there are any open currently
+        {
+            Console.WriteLine("1.Add new boat\r\n2.Remove a boat\r\n3.Get all boats\r\n4.Get boat by id\r\n5.Edit boat\r\n6.Issues");
+            int.TryParse(Console.ReadLine(), out int choice);
+
+            switch (choice)
+            {
+                case 1:
+                    AddNewBoat();
+                    break;
+                case 2:
+                    Console.Clear();
+                    Console.WriteLine(engine.GetAllBoats());
+                    engine.RemoveBoat(engine.GetBoatById(Console.ReadLine()));
+                    break;
+                case 3:
+                    Console.WriteLine(engine.GetAllBoats());
+                    break;
+                case 4: // Add error handeling
+                    Console.WriteLine(engine.GetBoatById(Console.ReadLine()));
+                    break;
+                case 5:
+                    EditBoat();
+                    break;
+                case 6:
+                    BoatIssues();
+                    break;
+                default:
+                    Console.Clear();
+                    Console.WriteLine("Not a choice yet.");
+                    break;
+            }
+        }
+        catch (ArgumentException ex)
+        {
+        }
+    }
+
+    private void BoatIssues()
+    {
+        // Mark resolved
+        // Make issue
+        // List issues detailed
         throw new NotImplementedException();
     }
 
@@ -57,7 +101,7 @@ public class UI
     {
         try
         {
-            Console.WriteLine("1.Add new event\r\n2.Remove an event\r\n3.Get all events\r\n4. Get event by id\r\n5. Edit event");
+            Console.WriteLine("1.Add new event\r\n2.Remove an event\r\n3.Get all events\r\n4.Get event by id\r\n5.Edit event");
             int.TryParse(Console.ReadLine(), out int choice);
 
             switch (choice)
@@ -98,7 +142,7 @@ public class UI
     {
         try
         {
-            Console.WriteLine("1.Add new event\r\n2.Remove an event\r\n3.Get all events\r\n4. Get event by id\r\n5. Edit event");
+            Console.WriteLine("1.Add new event\r\n2.Remove an event\r\n3.Get all events\r\n4.Get event by id\r\n5.Edit event");
             int.TryParse(Console.ReadLine(), out int choice);
 
             switch (choice)
@@ -192,7 +236,7 @@ public class UI
     {
         try
         {
-            Console.WriteLine("1.Add new member\r\n2.Remove a member\r\n3.Get all accounts\r\n4. Get account by id\r\n5. Edit user");
+            Console.WriteLine("1.Add new member\r\n2.Remove a member\r\n3.Get all accounts\r\n4.Get account by id\r\n5.Edit user");
             int.TryParse(Console.ReadLine(), out int choice);
 
             switch (choice)
