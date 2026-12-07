@@ -6,6 +6,7 @@ namespace Sejlklubben.Models;
 
 public class Event
 {
+    public static int id;
     private int _id;
     private string _header;
     private string _description;
@@ -19,10 +20,10 @@ public class Event
     }
 
     // Constructor
-    public Event(int id, string header, string description,
+    public Event(string header, string description,
         DateTime startDate, DateTime endDate)
     {
-        _id = id;
+        _id = id++;
         _header = header;
         _description = description;
         _startDate = startDate;

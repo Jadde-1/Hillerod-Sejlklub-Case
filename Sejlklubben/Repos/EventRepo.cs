@@ -11,9 +11,11 @@ public class EventRepo
 
     public void AddNewEvent(Event newEvent)
     {
-        _events.Add(newEvent);
-    }
 
+        _events.Add(newEvent);
+        
+    }
+   
     public void RemoveEvent(int id)
     {
         Event e = GetById(id);

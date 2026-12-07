@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Text;
 using System.Xml.Linq;
 using static Sejlklubben.Models.Boat;
+using static System.Net.Mime.MediaTypeNames;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Sejlklubben.engine;
@@ -32,7 +33,7 @@ public class Engine
         }
     }
 
-    // Spørg MORTEN THE DUDE. The goat. The i am the one. Better than lebron. You know the one the one.
+   
     public void RemoveMember(int id)
     {
         memberRepo.RemoveMember(id);  
@@ -151,9 +152,51 @@ public class Engine
         return postRepo.ToString();
     }
 
+    public string GetAllPosts()
+    {
+        return string.Join("\r\n", postRepo.GetAll().ToString());
+    }
+
     public string GetPostsById(int id)
     {
         return postRepo.GetById(id).ToString();
     }
-}
 
+    // Event metods
+
+    public void AddNewEvent(string header, string description, DateTime startDate, DateTime endDate)
+    {           
+        if (!string.IsNullOrEmpty(header) && !string.IsNullOrEmpty(description))
+        {
+            if (startDate > DateTime.Now && endDate > DateTime.Now && endDate > startDate)
+            {
+                eventRepo.AddNewEvent(new Event(header, description, startDate, endDate));
+            } else
+            {
+                throw new NullReferenceException("Post date can not be earliere than now and start date can not be after end date");
+            }    
+        }
+        else
+        {
+            throw new NullReferenceException("One or more values are empty can not create post");
+        }
+    }
+
+    public void RemoveEvent(int id)
+    {
+        eventRepo.RemoveEvent(id);
+    }
+
+    public string GetAllEvents()
+    {
+        return string.Join("\r\n", eventRepo.GetAll().ToString());
+    }
+
+    public string GetEventById(int id)
+    {
+        return eventRepo.GetById(id).ToString();
+    }
+
+
+
+}
