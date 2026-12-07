@@ -55,6 +55,42 @@ public class UI
 
     private void BookingMenu()
     {
+        try
+        {
+            Console.WriteLine("1.Add new event\r\n2.Remove an event\r\n3.Get all events\r\n4. Get event by id\r\n5. Edit event");
+            int.TryParse(Console.ReadLine(), out int choice);
+
+            switch (choice)
+            {
+                case 1:
+                    AddNewBooking();
+                    break;
+                case 2:
+                    engine.RemoveEvent(GetIdFromUser());
+                    break;
+                case 3:
+                    Console.WriteLine(engine.GetAllEvents());
+                    break;
+                case 4: // Add error handeling
+                    int.TryParse(Console.ReadLine(), out _intChoice);
+                    Console.WriteLine(engine.GetEventById(_intChoice));
+                    break;
+                case 5:
+                    EditEvent();
+                    break;
+                default:
+                    Console.Clear();
+                    Console.WriteLine("Not a choice yet.");
+                    break;
+            }
+        }
+        catch (ArgumentException ex)
+        {
+        }
+    }
+
+    private void AddNewBooking()
+    {
         throw new NotImplementedException();
     }
 
@@ -162,7 +198,7 @@ public class UI
             switch (choice)
             {
                 case 1:
-                    AddNewEvent();
+                    AddNewMember();
                     break;
                 case 2:
                     engine.RemoveMember(GetIdFromUser());
@@ -242,9 +278,7 @@ public class UI
 
 
 
-
-
-    private void AddNewEvent()
+    private void AddNewMember()
     {
         Console.Clear();
         Console.WriteLine("Name of new user:");
@@ -292,6 +326,32 @@ public class UI
             Console.WriteLine(ex.Message);
         }
 
+    }
+
+
+
+    private void AddNewEvent()
+    {
+        Console.Clear();
+        Console.WriteLine("Header:");
+        string header = Console.ReadLine();
+        Console.Clear();
+        Console.WriteLine("Description:");
+        string description = Console.ReadLine();
+        Console.Clear();
+        Console.WriteLine("Date and time for start of the event:");
+        DateTime.TryParse(Console.ReadLine(),out DateTime startDate);
+        Console.Clear();
+        Console.WriteLine("Date and time for end of the event:");
+        DateTime.TryParse(Console.ReadLine(), out DateTime endDate);
+
+        if (!string.IsNullOrEmpty(header) && !string.IsNullOrEmpty(description))
+        {
+            engine.AddNewEvent(header, description, startDate, endDate);
+        } else
+        {
+            throw new ArgumentException("Header and description can not be empty");
+        }
     }
 
 

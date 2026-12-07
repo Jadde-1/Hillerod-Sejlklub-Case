@@ -24,6 +24,10 @@ public class Event
     public Event(string header, string description,
         DateTime startDate, DateTime endDate)
     {
+        if (startDate > endDate)
+        {
+            throw new ArgumentException("Start date can not be after end date");
+        }
         _id = id++;
         _header = header;
         _description = description;
