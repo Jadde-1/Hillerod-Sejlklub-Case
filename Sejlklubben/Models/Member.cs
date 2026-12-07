@@ -88,7 +88,7 @@ public class Member
 
     public override string ToString()
     {
-        return "Id: "+ _id +"Name: " + _name + " - Email: " + _email + " - Tlf: " + _number + " - Created: " + _created;
+        return "Id: "+ _id +" Name: " + _name + " - Email: " + _email + " - Tlf: " + _number + " - Created: " + _created;
     }
 
 

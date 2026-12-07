@@ -96,7 +96,60 @@ public class UI
 
     private void EditEvent()
     {
-        throw new NotImplementedException();
+        try
+        {
+            Event eventChoice;
+            int.TryParse(Console.ReadLine(), out int id);
+            Console.WriteLine(engine.GetAllMembers());
+            Console.Write("Choice: ");
+            eventChoice = engine.GetEvent(id);
+
+            switch (_intChoice)
+            {
+                case 1:
+                    eventChoice.NewHeader(Console.ReadLine());
+                    break;
+                case 2:
+                    eventChoice.NewDescription(Console.ReadLine());
+                    break;
+                case 3:
+                    DateTime.TryParse(Console.ReadLine(), out DateTime newTime);
+                    eventChoice.ChangeStartDate(newTime);
+                    break;
+                case 4:
+                    DateTime.TryParse(Console.ReadLine(), out newTime);
+                    eventChoice.ChangeEndDate(newTime);
+                    break;
+                case 5:
+                    Console.Clear();
+                    Member memberChoice;
+                    int.TryParse(Console.ReadLine(), out id);
+                    Console.WriteLine(engine.GetAllMembers());
+                    Console.Write("Choice: ");
+                    memberChoice = engine.GetMember(id);
+                    eventChoice.AddAttendee(memberChoice);
+                    break;
+                case 6:
+                    Console.Clear();
+                    int.TryParse(Console.ReadLine(), out id);
+                    Console.WriteLine(engine.GetAllEventAttendees(eventChoice));
+                    Console.Write("Choice: ");
+                    memberChoice = engine.GetMember(id);
+                    eventChoice.RemoveAttendee(memberChoice);
+                    break;
+                default:
+                    Console.WriteLine("Not a valid choice.");
+                    break;
+            }
+        }
+        catch (ArgumentException ex)
+        {
+            Console.WriteLine(ex.Message);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+        }
     }
 
     private void MemberMenu()
@@ -141,11 +194,16 @@ public class UI
     {
         try
         {
+            Console.Clear();
             Member memberChoice;
             int.TryParse(Console.ReadLine(), out int id);
             Console.WriteLine(engine.GetAllMembers());
             Console.Write("Choice: ");
             memberChoice = engine.GetMember(id);
+
+            Console.Clear();
+            Console.WriteLine("");
+            int.TryParse(Console.ReadLine(),out int _intChoice);
 
             switch (_intChoice)
             {

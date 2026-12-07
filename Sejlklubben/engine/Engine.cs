@@ -200,7 +200,18 @@ public class Engine
     {
         return eventRepo.GetById(id).ToString();
     }
+    public Event GetEvent(int id)
+    {
+        return eventRepo.GetById(id);
+    }
 
-
-
+    public string GetAllEventAttendees(Event currentEvent)
+    {
+        string membersInEvent = "";
+        for(int i = 0; i < currentEvent.AttendeesCount ;i++)
+        {
+            membersInEvent += "(" + i + "/" + currentEvent.AttendeesCount + ")" + currentEvent.GetAttendee(i).ToString();
+        }
+        return membersInEvent;
+    }
 }
