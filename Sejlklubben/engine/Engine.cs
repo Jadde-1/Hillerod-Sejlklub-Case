@@ -83,7 +83,12 @@ public class Engine
     {
         return boatRepo.GetByNr(id).ToString();
     }
-    
+
+    public Boat GetBoat(string id)
+    {
+        return boatRepo.GetByNr(id);
+    }
+
     public void FixedBoat(string sailNr, int id)
     {
         boatRepo.FixedBoat(sailNr, id);

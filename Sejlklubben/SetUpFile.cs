@@ -15,6 +15,20 @@ public class SetUpFile
             (Member.Type)0
         );
 
+        engine.AddNewMember(
+            "Peter Hansen",
+            "peter@example.com",
+            "12345678",
+            (Member.Type)0
+        );
+
+        engine.AddNewMember(
+            "Peter Hansen",
+            "peter@example.com",
+            "12345678",
+            (Member.Type)0
+        );
+
         // Boat
         engine.AddNewBoat(
             "DEN123",
@@ -25,58 +39,61 @@ public class SetUpFile
             (Boat.BoatType)0
         );
 
+        engine.AddNewBoat(
+            "DTK543",
+            "Ann",
+            "Yamaha",
+            3,
+            2010,
+            (Boat.BoatType)1
+        );
+
+        engine.AddNewBoat(
+            "DAN323",
+            "Lisa",
+            "Yamaha",
+            4,
+            2024,
+            (Boat.BoatType)0
+        );
+
         // Event
         engine.AddNewEvent(
             "Sommerfrokost",
             "Sommerfrokost for klubbens medlemmer",
-            DateTime.Today.AddDays(10).AddHours(12),
-            DateTime.Today.AddDays(10).AddHours(16)
+            DateTime.Today.AddYears(2027).AddMonths(2).AddDays(10).AddHours(10),
+            DateTime.Today.AddYears(2027).AddMonths(2).AddDays(11).AddHours(15)
         );
 
+        engine.AddNewEvent(
+            "Sommerfrokost",
+            "Sommerfrokost for klubbens medlemmer",
+            DateTime.Today.AddYears(2027).AddMonths(5).AddDays(10).AddHours(12),
+            DateTime.Today.AddYears(2027).AddMonths(5).AddDays(10).AddHours(17)
+        );
+
+
+
         // Booking
-        // Tilføjes, når vi kan hente Member og Boat
-        // som objekter fra Engine.
+        engine.AddNewBooking(
+            engine.GetMember(0),
+            DateTime.Today.AddYears(2027).AddMonths(5).AddDays(10).AddHours(12),
+            DateTime.Today.AddYears(2027).AddMonths(5).AddDays(10).AddHours(17),
+            engine.GetBoat("DAN323")
+        );
+
+        engine.AddNewBooking(
+            engine.GetMember(1),
+            DateTime.Today.AddYears(2027).AddMonths(5).AddDays(9).AddHours(12),
+            DateTime.Today.AddYears(2027).AddMonths(5).AddDays(9).AddHours(18),
+            engine.GetBoat("DTK543")
+        );
 
         // Post
-        // engine.AddNewPost(
-        //     "Velkommen",
-        //     "Velkommen til Hillerød Sejlklub",
-        //     1
-        // );
+        engine.AddNewPost(
+             "Velkommen",
+             "Velkommen til Hillerød Sejlklub",
+             1
+         );
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-//{
-
-//    public SetUpFile(Engine engine)
-//    {
-//        // Boat
-//        engine.AddNewBoat();
-//        //Booking
-//        engine.AddNewBooking();
-//        //Event
-//        engine.AddNewEvent();
-//        //Member
-//        engine.AddNewMember();
-//        //Post
-//        engine.AddNewPost();
-//    }
-//}
-
-
