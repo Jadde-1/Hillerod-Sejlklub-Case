@@ -60,8 +60,8 @@ public class Boat
     }
 
     public List<Repair> GetMaintenenceLog()
-    {// return copy not the real deal
-        return _maintenenceLog;
+    {
+        return new List<Repair>(_maintenenceLog);
     }
 
     public void Fixed(int id)
