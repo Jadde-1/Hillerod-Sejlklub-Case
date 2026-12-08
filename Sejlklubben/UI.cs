@@ -120,6 +120,17 @@ public class UI
         }
         catch (ArgumentException ex)
         {
+            Console.Clear();
+            Console.WriteLine(ex.Message);
+            Console.ReadKey();
+            Console.Clear();
+        }
+        catch (Exception ex)
+        {
+            Console.Clear();
+            Console.WriteLine(ex.Message);
+            Console.ReadKey();
+            Console.Clear();
         }
     }
 
@@ -174,7 +185,10 @@ public class UI
         }
         catch (Exception ex)
         {
+            Console.Clear();
             Console.WriteLine(ex.Message);
+            Console.ReadKey();
+            Console.Clear();
         }
     }
 
@@ -235,6 +249,17 @@ public class UI
         }
         catch (ArgumentException ex)
         {
+            Console.Clear();
+            Console.WriteLine(ex.Message);
+            Console.ReadKey();
+            Console.Clear();
+        }
+        catch (Exception ex)
+        {
+            Console.Clear();
+            Console.WriteLine(ex.Message);
+            Console.ReadKey();
+            Console.Clear();
         }
     }
 
@@ -401,8 +426,18 @@ public class UI
         }
         catch (ArgumentException ex)
         {
-            Console.WriteLine(ex);
+            Console.Clear();
+            Console.WriteLine(ex.Message);
+            Console.ReadKey();
+            Console.Clear();
         } 
+        catch (Exception ex)
+        {
+            Console.Clear();
+            Console.WriteLine(ex.Message);
+            Console.ReadKey();
+            Console.Clear();
+        }
 
     }
 
