@@ -8,19 +8,23 @@ using Sejlklubben.Repos;
 
 public class UI
 {
-    #region Stat menu
     private Engine engine = new Engine();
     int _intChoice;
     string _stringChoice = "";
     bool continueRunning = true;
+    bool subContinueRunning = true;
+
+    #region Stat menu
     public void Run()
     {
         SetUpFile setUp = new SetUpFile(engine);
         while (true)
         {
+            subContinueRunning = true;
+            continueRunning = true;
             Console.Clear();
             Console.WriteLine("== Menu ==");
-            Console.WriteLine("1.Member data\r\n2.Boat data\r\n3.Booking\r\n4.Event\r\n5.Post");
+            Console.WriteLine("1.Member data\r\n2.Boat data\r\n3.Booking\r\n4.Event\r\n5.Post\r\n6.Exit program");
             int.TryParse(Console.ReadLine(), out int choice);
 
             switch (choice)
@@ -40,6 +44,9 @@ public class UI
                 case 5:
                     PostMenu();
                     break;
+                case 6:
+                    Environment.Exit(0);
+                    break;
                 default:
                     Console.Clear();
                     Console.WriteLine("Not a choice yet.");
@@ -54,22 +61,31 @@ public class UI
     #region Boat menu
     private void BoatMenu()
     {
-        try // Add issues counter on opening if there are any open currently
+        while (continueRunning)
         {
+            Console.Clear();
             Console.WriteLine("1.Add new boat\r\n2.Remove a boat\r\n3.Get all boats\r\n4.Get boat by id\r\n5.Mark boat as set off\r\n6.Mark boat as returned\r\n7.Issues");
             int.TryParse(Console.ReadLine(), out int choice);
-
+            Console.Clear();
             switch (choice)
             {
                 case 1:
-                    AddNewBoat();
+                    try
+                    {
+                        AddNewBoat();
+                    }
+                    catch (NullReferenceException ex)
+                    {
+                        Console.WriteLine(ex.Message);
+                    }
                     break;
                 case 2:
                     try
                     {
                         Console.Clear();
                         engine.RemoveBoat(engine.GetBoatById(Console.ReadLine()));
-                    } catch (ArgumentException ex)
+                    }
+                    catch (ArgumentException ex)
                     {
                         Console.WriteLine(ex.Message);
                     }
@@ -77,13 +93,13 @@ public class UI
                 case 3:
                     Console.Clear();
                     Console.WriteLine(engine.GetAllBoats());
-
                     break;
-                case 4: 
+                case 4:
                     try
                     {
                         Console.WriteLine(engine.GetBoatById(Console.ReadLine()));
-                    } catch (ArgumentException ex)
+                    }
+                    catch (ArgumentException ex)
                     {
                         Console.WriteLine(ex.Message);
                     }
@@ -111,26 +127,15 @@ public class UI
                 case 7:
                     BoatIssues();
                     break;
+                case 8:
+                    continueRunning = false;
+                    break;
                 default:
                     Console.Clear();
                     Console.WriteLine("Not a choice yet.");
                     break;
             }
             Console.ReadKey();
-        }
-        catch (ArgumentException ex)
-        {
-            Console.Clear();
-            Console.WriteLine(ex.Message);
-            Console.ReadKey();
-            Console.Clear();
-        }
-        catch (Exception ex)
-        {
-            Console.Clear();
-            Console.WriteLine(ex.Message);
-            Console.ReadKey();
-            Console.Clear();
         }
     }
 
@@ -194,7 +199,7 @@ public class UI
 
     private void BoatIssues()
     {
-        while (continueRunning)
+        while (subContinueRunning)
         {
             Console.WriteLine("== Boat menu ==\r\n");
 
@@ -209,7 +214,7 @@ public class UI
                     Console.WriteLine("To list all issues with boat enter sail nr.");
                     string sailNr = Console.ReadLine();
                     Console.WriteLine("Plaese enter a description for error/issue:");
-                    engine.AddNewRepair(sailNr ,Console.ReadLine());
+                    engine.AddNewRepair(sailNr, Console.ReadLine());
                     break;
                 case 3:// List unfinished issues for boat
                     Console.WriteLine("To list all issues with a boat enter sail nr.");
@@ -223,7 +228,7 @@ public class UI
                     engine.GetNonSailableBoats();
                     break;
                 case 6:
-                    continueRunning = false;
+                    subContinueRunning = false;
                     break;
                 default:
                     Console.Clear();
@@ -236,8 +241,9 @@ public class UI
     #region Booking menu
     private void BookingMenu()
     {
-        try
+        while (continueRunning)
         {
+            Console.Clear();
             Console.WriteLine("1.Add new event\r\n2.Remove an event\r\n3.Get all events\r\n4.Get event by id\r\n5.Edit event");
             int.TryParse(Console.ReadLine(), out int choice);
 
@@ -259,25 +265,14 @@ public class UI
                 case 5:
                     EditEvent();
                     break;
+                case 6:
+                    continueRunning = false;
+                    break;
                 default:
                     Console.Clear();
                     Console.WriteLine("Not a choice yet.");
                     break;
             }
-        }
-        catch (ArgumentException ex)
-        {
-            Console.Clear();
-            Console.WriteLine(ex.Message);
-            Console.ReadKey();
-            Console.Clear();
-        }
-        catch (Exception ex)
-        {
-            Console.Clear();
-            Console.WriteLine(ex.Message);
-            Console.ReadKey();
-            Console.Clear();
         }
     }
 
@@ -290,11 +285,12 @@ public class UI
     #region Event menu
     private void EventMenu()
     {
-        try
+        while (continueRunning)
         {
+            Console.Clear();
             Console.WriteLine("1.Add new event\r\n2.Remove an event\r\n3.Get all events\r\n4.Get event by id\r\n5.Edit event");
             int.TryParse(Console.ReadLine(), out int choice);
-
+            Console.Clear();
             switch (choice)
             {
                 case 1:
@@ -318,10 +314,9 @@ public class UI
                     Console.WriteLine("Not a choice yet.");
                     break;
             }
+            Console.ReadKey();
         }
-        catch (ArgumentException ex)
-        {
-        }
+
     }
 
     private void EditEvent()
@@ -409,14 +404,14 @@ public class UI
     #endregion
 
     #region Member Menu
-
     private void MemberMenu()
     {
-        try
+        while (continueRunning)
         {
+            Console.Clear();
             Console.WriteLine("1.Add new member\r\n2.Remove a member\r\n3.Get all accounts\r\n4.Get account by id\r\n5.Edit user");
             int.TryParse(Console.ReadLine(), out int choice);
-
+            Console.Clear();
             switch (choice)
             {
                 case 1:
@@ -436,25 +431,15 @@ public class UI
                     // EditUser
                     EditMember();
                     break;
+                case 6:
+                    continueRunning = false;
+                    break;
                 default:
                     Console.Clear();
                     Console.WriteLine("Not a choice yet.");
                     break;
             }
-        }
-        catch (ArgumentException ex)
-        {
-            Console.Clear();
-            Console.WriteLine(ex.Message);
             Console.ReadKey();
-            Console.Clear();
-        } 
-        catch (Exception ex)
-        {
-            Console.Clear();
-            Console.WriteLine(ex.Message);
-            Console.ReadKey();
-            Console.Clear();
         }
 
     }
@@ -463,41 +448,49 @@ public class UI
     {
         try
         {
-            Console.Clear();
-            Member memberChoice;
-            int.TryParse(Console.ReadLine(), out int id);
-            Console.WriteLine(engine.GetAllMembers());
-            Console.Write("Choice: ");
-            memberChoice = engine.GetMember(id);
-
-            Console.Clear();
-            Console.WriteLine("");
-            int.TryParse(Console.ReadLine(),out int _intChoice);
-
-            switch (_intChoice)
+            while (subContinueRunning)
             {
-                case 1:
-                    memberChoice.EditName(Console.ReadLine());
-                    break;
-                case 2:
-                    memberChoice.EditEmail(Console.ReadLine());
-                    break;
-                case 3:
-                    memberChoice.EditNumber(Console.ReadLine());
-                    break;
-                case 4:
-                    Console.WriteLine("Not implemented");
-                    // memberChoice.ChangePassword(currentPAssword, newPassWord);
-                    break;
-                default:
-                    Console.WriteLine("Not a valid choice.");
-                    break;
+                Console.Clear();
+                Member memberChoice;
+                int.TryParse(Console.ReadLine(), out int id);
+                Console.WriteLine(engine.GetAllMembers());
+                Console.Write("Choice: ");
+                memberChoice = engine.GetMember(id);
+
+                Console.Clear();
+                Console.WriteLine("");
+                int.TryParse(Console.ReadLine(), out int _intChoice);
+
+                switch (_intChoice)
+                {
+                    case 1:
+                        memberChoice.EditName(Console.ReadLine());
+                        break;
+                    case 2:
+                        memberChoice.EditEmail(Console.ReadLine());
+                        break;
+                    case 3:
+                        memberChoice.EditNumber(Console.ReadLine());
+                        break;
+                    case 4:
+                        Console.WriteLine("Not implemented");
+                        // memberChoice.ChangePassword(currentPAssword, newPassWord);
+                        break;
+                    case 5:
+                        subContinueRunning = false;
+                        break;
+                    default:
+                        Console.WriteLine("Not a valid choice.");
+                        break;
+                }
+                Console.ReadKey();
             }
         }
         catch (ArgumentException ex)
         {
             Console.WriteLine(ex.Message);
-        } catch (Exception ex)
+        }
+        catch (Exception ex)
         {
             Console.WriteLine(ex.Message);
         }
@@ -535,7 +528,6 @@ public class UI
                 type = Member.Type.Passenger;
                 break;
         }
-
         try
         {
             engine.AddNewMember(name, email, number, type);
@@ -558,7 +550,10 @@ public class UI
     #region Post Menu
     private void PostMenu()
     {
-        throw new NotImplementedException();
+        while (continueRunning)
+        {
+
+        }
     }
     #endregion
 
