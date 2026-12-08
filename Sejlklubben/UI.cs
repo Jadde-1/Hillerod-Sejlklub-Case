@@ -54,7 +54,7 @@ public class UI
     {
         try // Add issues counter on opening if there are any open currently
         {
-            Console.WriteLine("1.Add new boat\r\n2.Remove a boat\r\n3.Get all boats\r\n4.Get boat by id\r\n5.Edit boat\r\n6.Issues");
+            Console.WriteLine("1.Add new boat\r\n2.Remove a boat\r\n3.Get all boats\r\n4.Get boat by id\r\n5.Mark boat as set off\r\n6.Mark boat as returned\r\n7.Issues");
             int.TryParse(Console.ReadLine(), out int choice);
 
             switch (choice)
@@ -64,7 +64,6 @@ public class UI
                     break;
                 case 2:
                     Console.Clear();
-                    Console.WriteLine(engine.GetAllBoats());
                     engine.RemoveBoat(engine.GetBoatById(Console.ReadLine()));
                     break;
                 case 3:
@@ -74,9 +73,11 @@ public class UI
                     Console.WriteLine(engine.GetBoatById(Console.ReadLine()));
                     break;
                 case 5:
-                    EditBoat();
+                    
                     break;
                 case 6:
+                    break;
+                case 7:
                     BoatIssues();
                     break;
                 default:

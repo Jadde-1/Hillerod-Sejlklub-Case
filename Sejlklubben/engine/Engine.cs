@@ -89,6 +89,16 @@ public class Engine
         return boatRepo.GetByNr(id);
     }
 
+    public string GetSailableBoats()
+    {
+        return string.Join("\r\n", boatRepo.GetAllSailable());
+    }
+
+    public string GetNonSailableBoats()
+    {
+        return string.Join("\r\n", boatRepo.GetAllNonSailable());
+    }
+
     public void FixedBoat(string sailNr, int id)
     {
         boatRepo.FixedBoat(sailNr, id);
