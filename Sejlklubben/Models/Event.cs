@@ -36,9 +36,10 @@ public class Event
         _attendees = new List<Member>();
     }
 
+
     public List<Member> GetAttendees()
     {
-        return _attendees;
+        return new List<Member>( _attendees);
     }
 
     public Member GetAttendee(int id)

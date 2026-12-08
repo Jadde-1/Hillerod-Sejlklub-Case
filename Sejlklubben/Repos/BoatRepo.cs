@@ -36,7 +36,7 @@ public class BoatRepo
 
     public List<Boat> GetAll()
     {
-        return _boats;
+        return new List<Boat>(_boats);
     }
 
     public Boat GetByNr(string SailNr)
