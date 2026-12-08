@@ -100,7 +100,30 @@ public class BoatRepo
         }
         else { throw new ArgumentException("Boat is not in repo"); }
     }
-
+    public List<Boat> GetAllSailable()
+    {
+        List<Boat> boats = new();
+        foreach (Boat boat in _boats)
+        {
+            if (boat.IsSailable())
+            {
+                boats.Add(boat);
+            }
+        }
+        return boats;
+    }
+    public List<Boat> GetAllNonSailable()
+    {
+        List<Boat> boats = new();
+        foreach (Boat boat in _boats)
+        {
+            if (!boat.IsSailable())
+            {
+                boats.Add(boat);
+            }
+        }
+        return boats;
+    }
     public void SetOffBoat(string sailNr)
     {
         Boat boat = _boats.FirstOrDefault(x => x.SailNumber == sailNr);

@@ -89,6 +89,30 @@ public class Engine
         return boatRepo.GetByNr(id);
     }
 
+    public string GetSailableBoats()
+    {
+        if (boatRepo.GetAllSailable().Count() == 0)
+        {
+            return "No boats are currently sailable";
+        }
+        else
+        {
+            return string.Join("\r\n", boatRepo.GetAllSailable());
+        }
+        
+    }
+
+    public string GetNonSailableBoats()
+    {
+        if (boatRepo.GetAllNonSailable().Count() == 0)
+        {
+            return "No boats are currently in a nonsailable state";
+        }else
+        {
+            return string.Join("\r\n", boatRepo.GetAllNonSailable());
+        }
+    }
+
     public void FixedBoat(string sailNr, int id)
     {
         boatRepo.FixedBoat(sailNr, id);
