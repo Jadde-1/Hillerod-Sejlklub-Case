@@ -12,7 +12,6 @@ public class Boat
     private int _boatLength;
     private int _constructionYear;
     private List<Repair> _maintenenceLog;
-    public enum BoatType { Sailboat, Jetski, Yacht, FishingBoat}
     private BoatType _type;
     private bool _isAtBay;
 
@@ -61,7 +60,7 @@ public class Boat
     }
 
     public List<Repair> GetMaintenenceLog()
-    {
+    {// return copy not the real deal
         return _maintenenceLog;
     }
 
@@ -91,6 +90,6 @@ public class Boat
     {
         return $"Sail Number: {_sailNumber}, Name: {_name}, Motor: {_motor}, Boat Length: {_boatLength}, Construction year: {_constructionYear}, Type: {_type}";
     }
-
+    public enum BoatType { Sailboat, Jetski, Yacht, FishingBoat}
 }
 
