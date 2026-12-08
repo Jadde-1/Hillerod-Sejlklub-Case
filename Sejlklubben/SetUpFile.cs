@@ -66,7 +66,7 @@ public class SetUpFile
         );
 
         engine.AddNewEvent(
-            "Sommerfrokost",
+            "Hygge sejlas",
             "Sommerfrokost for klubbens medlemmer",
             DateTime.Today.AddYears(2027).AddMonths(5).AddDays(10).AddHours(12),
             DateTime.Today.AddYears(2027).AddMonths(5).AddDays(10).AddHours(17)
