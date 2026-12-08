@@ -63,16 +63,28 @@ public class UI
                     AddNewBoat();
                     break;
                 case 2:
-                    Console.Clear();
-                    engine.RemoveBoat(engine.GetBoatById(Console.ReadLine()));
+                    try
+                    {
+                        Console.Clear();
+                        engine.RemoveBoat(engine.GetBoatById(Console.ReadLine()));
+                    } catch (ArgumentException ex)
+                    {
+                        Console.WriteLine(ex.Message);
+                    }
                     break;
                 case 3:
                     Console.Clear();
                     Console.WriteLine(engine.GetAllBoats());
 
                     break;
-                case 4: // Add error handeling
-                    Console.WriteLine(engine.GetBoatById(Console.ReadLine()));
+                case 4: 
+                    try
+                    {
+                        Console.WriteLine(engine.GetBoatById(Console.ReadLine()));
+                    } catch (ArgumentException ex)
+                    {
+                        Console.WriteLine(ex.Message);
+                    }
                     break;
                 case 5:
                     
