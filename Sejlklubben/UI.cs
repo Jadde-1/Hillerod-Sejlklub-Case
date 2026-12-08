@@ -89,9 +89,24 @@ public class UI
                     }
                     break;
                 case 5:
-                    
+                    try
+                    {
+                        engine.SetOffBoat(Console.ReadLine());
+                    }
+                    catch (ArgumentException ex)
+                    {
+                        Console.WriteLine(ex.Message);
+                    }
                     break;
                 case 6:
+                    try
+                    {
+                        engine.ReturnBoat(Console.ReadLine());
+                    }
+                    catch (ArgumentException ex)
+                    {
+                        Console.WriteLine(ex.Message);
+                    }
                     break;
                 case 7:
                     BoatIssues();
@@ -105,6 +120,61 @@ public class UI
         }
         catch (ArgumentException ex)
         {
+        }
+    }
+
+    public void AddNewBoat()
+    {
+        Console.Clear();
+        Console.WriteLine("Name of new boat:");
+        string name = Console.ReadLine();
+        Console.Clear();
+        Console.WriteLine("Sailnumber of new boat:");
+        string sailNumber = Console.ReadLine();
+        Console.Clear();
+        Console.WriteLine("Motor of new boat:");
+        string motor = Console.ReadLine();
+        Console.Clear();
+        Console.WriteLine("Length of new boat:");
+        int.TryParse(Console.ReadLine(), out int boatLength);
+        Console.Clear();
+        Console.WriteLine("Construction year of new boat:");
+        int.TryParse(Console.ReadLine(), out int constructionYear);
+        Console.Clear();
+        Boat.BoatType type;
+        Console.WriteLine("1 - Sailboat \n\r2. - Jetski \n\r3. - Yacht \n\rDefault. - Fishing Boat \n\rChoose type of boat: ");
+        int.TryParse(Console.ReadLine(), out int choice);
+
+        switch (choice)
+        {
+            case 1:
+                type = Boat.BoatType.Sailboat;
+                break;
+            case 2:
+                type = Boat.BoatType.Jetski;
+                break;
+            case 3:
+                type = Boat.BoatType.Yacht;
+                break;
+            default:
+                type = Boat.BoatType.FishingBoat;
+                break;
+        }
+
+        try
+        {
+            engine.AddNewBoat(sailNumber, name, motor, boatLength, constructionYear, type);
+        }
+        catch (ArgumentException ex)
+        {
+            Console.Clear();
+            Console.WriteLine(ex.Message);
+            Console.ReadKey();
+            Console.Clear();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
         }
     }
 
