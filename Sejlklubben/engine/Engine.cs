@@ -71,22 +71,49 @@ public class Engine
 
     public void RemoveBoat(string SailNr)
     {
-        boatRepo.RemoveBoat(SailNr);
+        if (boatRepo.GetByNr(SailNr) != null)
+        {
+            boatRepo.RemoveBoat(SailNr);
+        } else
+        {
+            throw new NullReferenceException("Boat with sailnr " + SailNr +" does not exsist.");
+        }
     }
 
     public string GetAllBoats()
     {
-        return string.Join("\r\n", boatRepo.GetAll());
+        if (boatRepo.GetAll() != null)
+        {
+            return string.Join("\r\n", boatRepo.GetAll());
+        } else
+        {
+            return "There are no boats in the system";
+        }
+        
     }
 
     public string GetBoatById(string id)
     {
-        return boatRepo.GetByNr(id).ToString();
+        if (!string.IsNullOrWhiteSpace(id) && boatRepo.GetByNr(id) != null)
+        {
+            return boatRepo.GetByNr(id).ToString();
+        } else
+        {
+            throw new ArgumentException("You need to use an exsisting sail nr");
+        }
+        
     }
-
+    
     public Boat GetBoat(string id)
     {
-        return boatRepo.GetByNr(id);
+        if (boatRepo.GetByNr(id) != null)
+        {
+            return boatRepo.GetByNr(id);
+        } else
+        {
+            throw new NullReferenceException("Boat with sailnr " + id + " does not exsist.");
+        }
+        
     }
 
     public string GetSailableBoats()

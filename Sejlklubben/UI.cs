@@ -101,21 +101,18 @@ public class UI
                     }
                     catch (NullReferenceException ex)
                     {
+                        Console.Clear();
                         Console.WriteLine(ex.Message);
                     }
                     catch (ArgumentException ex)
                     {
                         Console.Clear();
                         Console.WriteLine(ex.Message);
-                        Console.ReadKey();
-                        Console.Clear();
                     }
                     catch (Exception ex)
                     {
                         Console.Clear();
                         Console.WriteLine(ex.Message);
-                        Console.ReadKey();
-                        Console.Clear();
                     }
                     break;
                 case 2:
@@ -124,8 +121,19 @@ public class UI
                         Console.Clear();
                         engine.RemoveBoat(engine.GetBoatById(Console.ReadLine()));
                     }
+                    catch (NullReferenceException ex)
+                    {
+                        Console.Clear();
+                        Console.WriteLine(ex.Message);
+                    }
                     catch (ArgumentException ex)
                     {
+                        Console.Clear();
+                        Console.WriteLine(ex.Message);
+                    }
+                    catch (Exception ex)
+                    {
+                        Console.Clear();
                         Console.WriteLine(ex.Message);
                     }
                     break;
@@ -248,11 +256,14 @@ public class UI
             switch (choice)
             {
                 case 1:// mark resolved
-
+                    Console.WriteLine("To mark enter sail nr.");
+                    string sailNr = Console.ReadLine();
+                    Console.WriteLine("Plaese enter a description for error/issue:");
+                    engine.FixedBoat(sailNr, _intChoice);
                     break;
                 case 2: // Make 
                     Console.WriteLine("To list all issues with boat enter sail nr.");
-                    string sailNr = Console.ReadLine();
+                    sailNr = Console.ReadLine();
                     Console.WriteLine("Plaese enter a description for error/issue:");
                     engine.AddNewRepair(sailNr, Console.ReadLine());
                     break;
@@ -331,7 +342,7 @@ public class UI
         string date = Console.ReadLine();
         if (!DateTime.TryParse(date, out DateTime startTime))
         {
-
+            // need help setting date via input ##########################################################
         }
         
         Console.Clear();

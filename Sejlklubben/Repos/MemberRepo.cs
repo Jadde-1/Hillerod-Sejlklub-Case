@@ -29,7 +29,7 @@ public class MemberRepo
 
     public List<Member> GetAll()
     {
-        return _members;
+        return _members.ToList();
     }
 
     public Member GetById(int id)

@@ -36,7 +36,7 @@ namespace Sejlklubben.Models
         }
         public List<Post> GetAll()
         {
-            return _posts;
+            return _posts.ToList();
         }
         public Post GetById(int id)
         {
