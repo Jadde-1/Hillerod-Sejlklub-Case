@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Security.Cryptography;
 using System.Text;
 using Sejlklubben.engine;
 using Sejlklubben.Models;
@@ -7,15 +8,17 @@ using Sejlklubben.Repos;
 
 public class UI
 {
-    Engine engine = new Engine();
-
+    private Engine engine = new Engine();
+    int _intChoice;
+    string _stringChoice = "";
     public void Run()
     {
+        SetUpFile setUp = new SetUpFile(engine);
         while (true)
         {
             Console.Clear();
             Console.WriteLine("== Menu ==");
-            Console.WriteLine("1.Member data\r\n2.Boat data\r\n3.Booking\r\n4. Event\r\n5. Post");
+            Console.WriteLine("1.Member data\r\n2.Boat data\r\n3.Booking\r\n4.Event\r\n5.Post");
             int.TryParse(Console.ReadLine(), out int choice);
 
             switch (choice)
@@ -48,22 +51,32 @@ public class UI
 
     private void BoatMenu()
     {
-        try
+        try // Add issues counter on opening if there are any open currently
         {
-            Console.WriteLine("1.Add new boat\r\n2.Remove a boat\r\n3.Get all boats\r\n4. Get boat by sail number\r\n5. Log a repair as Fixed\r\n6. Get repairlog from a boat\r\n7. Get all nonresolved repairs from a boat\r\n8. Log a new repair to a boat\r\n9. Mark boat as set off\r\n10. Mark a boat as returned");
+            Console.WriteLine("1.Add new boat\r\n2.Remove a boat\r\n3.Get all boats\r\n4.Get boat by id\r\n5.Edit boat\r\n6.Issues");
             int.TryParse(Console.ReadLine(), out int choice);
 
             switch (choice)
             {
                 case 1:
+                    AddNewBoat();
                     break;
                 case 2:
+                    Console.Clear();
+                    Console.WriteLine(engine.GetAllBoats());
+                    engine.RemoveBoat(engine.GetBoatById(Console.ReadLine()));
                     break;
                 case 3:
+                    Console.WriteLine(engine.GetAllBoats());
                     break;
-                case 4:
+                case 4: // Add error handeling
+                    Console.WriteLine(engine.GetBoatById(Console.ReadLine()));
                     break;
                 case 5:
+                    EditBoat();
+                    break;
+                case 6:
+                    BoatIssues();
                     break;
                 default:
                     Console.Clear();
@@ -73,25 +86,157 @@ public class UI
         }
         catch (ArgumentException ex)
         {
-            Console.WriteLine(ex);
         }
     }
 
+    private void BoatIssues()
+    {
+        // Mark resolved
+        // Make issue
+        // List issues detailed
+        throw new NotImplementedException();
+    }
+
     private void BookingMenu()
+    {
+        try
+        {
+            Console.WriteLine("1.Add new event\r\n2.Remove an event\r\n3.Get all events\r\n4.Get event by id\r\n5.Edit event");
+            int.TryParse(Console.ReadLine(), out int choice);
+
+            switch (choice)
+            {
+                case 1:
+                    AddNewBooking();
+                    break;
+                case 2:
+                    engine.RemoveEvent(GetIdFromUser());
+                    break;
+                case 3:
+                    Console.WriteLine(engine.GetAllEvents());
+                    break;
+                case 4: // Add error handeling
+                    int.TryParse(Console.ReadLine(), out _intChoice);
+                    Console.WriteLine(engine.GetEventById(_intChoice));
+                    break;
+                case 5:
+                    EditEvent();
+                    break;
+                default:
+                    Console.Clear();
+                    Console.WriteLine("Not a choice yet.");
+                    break;
+            }
+        }
+        catch (ArgumentException ex)
+        {
+        }
+    }
+
+    private void AddNewBooking()
     {
         throw new NotImplementedException();
     }
 
     private void EventMenu()
     {
-        throw new NotImplementedException();
+        try
+        {
+            Console.WriteLine("1.Add new event\r\n2.Remove an event\r\n3.Get all events\r\n4.Get event by id\r\n5.Edit event");
+            int.TryParse(Console.ReadLine(), out int choice);
+
+            switch (choice)
+            {
+                case 1:
+                    AddNewEvent();
+                    break;
+                case 2:
+                    engine.RemoveEvent(GetIdFromUser());
+                    break;
+                case 3:
+                    Console.WriteLine(engine.GetAllEvents());
+                    break;
+                case 4: // Add error handeling
+                    int.TryParse(Console.ReadLine(), out _intChoice);
+                    Console.WriteLine(engine.GetEventById(_intChoice));
+                    break;
+                case 5:
+                    EditEvent();
+                    break;
+                default:
+                    Console.Clear();
+                    Console.WriteLine("Not a choice yet.");
+                    break;
+            }
+        }
+        catch (ArgumentException ex)
+        {
+        }
+    }
+
+    private void EditEvent()
+    {
+        try
+        {
+            Event eventChoice;
+            int.TryParse(Console.ReadLine(), out int id);
+            Console.WriteLine(engine.GetAllMembers());
+            Console.Write("Choice: ");
+            eventChoice = engine.GetEvent(id);
+
+            switch (_intChoice)
+            {
+                case 1:
+                    eventChoice.NewHeader(Console.ReadLine());
+                    break;
+                case 2:
+                    eventChoice.NewDescription(Console.ReadLine());
+                    break;
+                case 3:
+                    DateTime.TryParse(Console.ReadLine(), out DateTime newTime);
+                    eventChoice.ChangeStartDate(newTime);
+                    break;
+                case 4:
+                    DateTime.TryParse(Console.ReadLine(), out newTime);
+                    eventChoice.ChangeEndDate(newTime);
+                    break;
+                case 5:
+                    Console.Clear();
+                    Member memberChoice;
+                    int.TryParse(Console.ReadLine(), out id);
+                    Console.WriteLine(engine.GetAllMembers());
+                    Console.Write("Choice: ");
+                    memberChoice = engine.GetMember(id);
+                    eventChoice.AddAttendee(memberChoice);
+                    break;
+                case 6:
+                    Console.Clear();
+                    int.TryParse(Console.ReadLine(), out id);
+                    Console.WriteLine(engine.GetAllEventAttendees(eventChoice));
+                    Console.Write("Choice: ");
+                    memberChoice = engine.GetMember(id);
+                    eventChoice.RemoveAttendee(memberChoice);
+                    break;
+                default:
+                    Console.WriteLine("Not a valid choice.");
+                    break;
+            }
+        }
+        catch (ArgumentException ex)
+        {
+            Console.WriteLine(ex.Message);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+        }
     }
 
     private void MemberMenu()
     {
         try
         {
-            Console.WriteLine("1.Add new member\r\n2.Remove a member\r\n3.Get all accounts\r\n4. Get account by id\r\n5. Edit user");
+            Console.WriteLine("1.Add new member\r\n2.Remove a member\r\n3.Get all accounts\r\n4.Get account by id\r\n5.Edit user");
             int.TryParse(Console.ReadLine(), out int choice);
 
             switch (choice)
@@ -103,17 +248,15 @@ public class UI
                     engine.RemoveMember(GetIdFromUser());
                     break;
                 case 3:
-                    Console.Clear();
                     Console.WriteLine(engine.GetAllMembers());
-                    Console.ReadKey();
                     break;
-                case 4:
-                    Console.Clear();
-                    Console.WriteLine(engine.GetMemberById(GetIdFromUser()));
-                    Console.ReadKey();
+                case 4: // Add error handeling
+                    int.TryParse(Console.ReadLine(), out _intChoice);
+                    Console.WriteLine(engine.GetMemberById(_intChoice));
                     break;
                 case 5:
-                    //mangler implimentering af edit i memberrepo først
+                    // EditUser
+                    EditMember();
                     break;
                 default:
                     Console.Clear();
@@ -128,12 +271,54 @@ public class UI
 
     }
 
+    private void EditMember()
+    {
+        try
+        {
+            Console.Clear();
+            Member memberChoice;
+            int.TryParse(Console.ReadLine(), out int id);
+            Console.WriteLine(engine.GetAllMembers());
+            Console.Write("Choice: ");
+            memberChoice = engine.GetMember(id);
+
+            Console.Clear();
+            Console.WriteLine("");
+            int.TryParse(Console.ReadLine(),out int _intChoice);
+
+            switch (_intChoice)
+            {
+                case 1:
+                    memberChoice.EditName(Console.ReadLine());
+                    break;
+                case 2:
+                    memberChoice.EditEmail(Console.ReadLine());
+                    break;
+                case 3:
+                    memberChoice.EditNumber(Console.ReadLine());
+                    break;
+                case 4:
+                    Console.WriteLine("Not implemented");
+                    // memberChoice.ChangePassword(currentPAssword, newPassWord);
+                    break;
+                default:
+                    Console.WriteLine("Not a valid choice.");
+                    break;
+            }
+        }
+        catch (ArgumentException ex)
+        {
+            Console.WriteLine(ex.Message);
+        } catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+        }
+    }
+
     private void PostMenu()
     {
         throw new NotImplementedException();
     }
-
-
 
 
 
@@ -172,7 +357,7 @@ public class UI
 
         try
         {
-            engine.AddNewUser(name, email, number, type);
+            engine.AddNewMember(name, email, number, type);
         }
         catch (ArgumentException ex)
         {
@@ -186,6 +371,32 @@ public class UI
             Console.WriteLine(ex.Message);
         }
 
+    }
+
+
+
+    private void AddNewEvent()
+    {
+        Console.Clear();
+        Console.WriteLine("Header:");
+        string header = Console.ReadLine();
+        Console.Clear();
+        Console.WriteLine("Description:");
+        string description = Console.ReadLine();
+        Console.Clear();
+        Console.WriteLine("Date and time for start of the event:");
+        DateTime.TryParse(Console.ReadLine(),out DateTime startDate);
+        Console.Clear();
+        Console.WriteLine("Date and time for end of the event:");
+        DateTime.TryParse(Console.ReadLine(), out DateTime endDate);
+
+        if (!string.IsNullOrEmpty(header) && !string.IsNullOrEmpty(description))
+        {
+            engine.AddNewEvent(header, description, startDate, endDate);
+        } else
+        {
+            throw new ArgumentException("Header and description can not be empty");
+        }
     }
 
 
