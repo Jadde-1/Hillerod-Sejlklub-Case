@@ -31,6 +31,7 @@ public class Boat
         _isAtBay = true;
     }
 
+
     public string SailNumber { get { return _sailNumber; } }
     public string Name { get { return _name; } }
     public string Motor { get { return _motor; } }

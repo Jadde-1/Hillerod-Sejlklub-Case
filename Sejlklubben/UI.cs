@@ -131,7 +131,7 @@ public class UI
     }
     #endregion
 
-    #region Booking Region
+    #region Booking menu
     private void BookingMenu()
     {
         try
@@ -174,7 +174,7 @@ public class UI
     }
     #endregion
 
-    #region Event region
+    #region Event menu
     private void EventMenu()
     {
         try
