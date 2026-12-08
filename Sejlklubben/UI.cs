@@ -8,6 +8,7 @@ using Sejlklubben.Repos;
 
 public class UI
 {
+    #region Stat menu
     private Engine engine = new Engine();
     int _intChoice;
     string _stringChoice = "";
@@ -48,8 +49,9 @@ public class UI
         }
     }
 
-   
+    #endregion
 
+    #region Boat menu
     private void BoatMenu()
     {
         try // Add issues counter on opening if there are any open currently
@@ -127,7 +129,9 @@ public class UI
                     break;
         }
     }
+    #endregion
 
+    #region Booking Region
     private void BookingMenu()
     {
         try
@@ -168,7 +172,9 @@ public class UI
     {
         throw new NotImplementedException();
     }
+    #endregion
 
+    #region Event region
     private void EventMenu()
     {
         try
@@ -263,6 +269,34 @@ public class UI
         }
     }
 
+    private void AddNewEvent()
+    {
+        Console.Clear();
+        Console.WriteLine("Header:");
+        string header = Console.ReadLine();
+        Console.Clear();
+        Console.WriteLine("Description:");
+        string description = Console.ReadLine();
+        Console.Clear();
+        Console.WriteLine("Date and time for start of the event:");
+        DateTime.TryParse(Console.ReadLine(), out DateTime startDate);
+        Console.Clear();
+        Console.WriteLine("Date and time for end of the event:");
+        DateTime.TryParse(Console.ReadLine(), out DateTime endDate);
+
+        if (!string.IsNullOrEmpty(header) && !string.IsNullOrEmpty(description))
+        {
+            engine.AddNewEvent(header, description, startDate, endDate);
+        }
+        else
+        {
+            throw new ArgumentException("Header and description can not be empty");
+        }
+    }
+    #endregion
+
+    #region Member Menu
+
     private void MemberMenu()
     {
         try
@@ -346,13 +380,6 @@ public class UI
         }
     }
 
-    private void PostMenu()
-    {
-        throw new NotImplementedException();
-    }
-
-
-
 
     private void AddNewMember()
     {
@@ -403,32 +430,14 @@ public class UI
         }
 
     }
+    #endregion
 
-
-
-    private void AddNewEvent()
+    #region Post Menu
+    private void PostMenu()
     {
-        Console.Clear();
-        Console.WriteLine("Header:");
-        string header = Console.ReadLine();
-        Console.Clear();
-        Console.WriteLine("Description:");
-        string description = Console.ReadLine();
-        Console.Clear();
-        Console.WriteLine("Date and time for start of the event:");
-        DateTime.TryParse(Console.ReadLine(),out DateTime startDate);
-        Console.Clear();
-        Console.WriteLine("Date and time for end of the event:");
-        DateTime.TryParse(Console.ReadLine(), out DateTime endDate);
-
-        if (!string.IsNullOrEmpty(header) && !string.IsNullOrEmpty(description))
-        {
-            engine.AddNewEvent(header, description, startDate, endDate);
-        } else
-        {
-            throw new ArgumentException("Header and description can not be empty");
-        }
+        throw new NotImplementedException();
     }
+    #endregion
 
 
     private int GetIdFromUser()
