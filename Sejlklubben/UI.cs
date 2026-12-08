@@ -12,7 +12,7 @@ public class UI
     private Engine engine = new Engine();
     int _intChoice;
     string _stringChoice = "";
-    bool continueRunnine = true;
+    bool continueRunning = true;
     public void Run()
     {
         SetUpFile setUp = new SetUpFile(engine);
@@ -110,23 +110,41 @@ public class UI
 
     private void BoatIssues()
     {
-        while (continueRunnine)
+        while (continueRunning)
         {
+            Console.WriteLine("== Boat menu ==\r\n");
 
-        }
-        // Mark resolved
-        // Make issue
-        // List issues detailed
-        switch ()
-        {
-            case 1:
-                break;
-            case 2:
-                break;
-            case 3:
-                break;
-            default:
+            Console.WriteLine("1.Mark resolved\n2.Log a repair\n3.List unfinished issues for a boat\n4.List all issues ever for a boat\n5.List all boat with unfinished issues\n6.Exit menu");
+            int.TryParse(Console.ReadLine(), out int choice);
+            switch (choice)
+            {
+                case 1:// mark resolved
+
                     break;
+                case 2: // Make 
+                    Console.WriteLine("To list all issues with boat enter sail nr.");
+                    string sailNr = Console.ReadLine();
+                    Console.WriteLine("Plaese enter a description for error/issue:");
+                    engine.AddNewRepair(sailNr ,Console.ReadLine());
+                    break;
+                case 3:// List unfinished issues for boat
+                    Console.WriteLine("To list all issues with a boat enter sail nr.");
+                    engine.GetAllNonResolvedRepairs(Console.ReadLine());
+                    break;
+                case 4:// list all issues for boat
+                    Console.WriteLine("To list all issues past and present with a boat enter sail nr.");
+                    engine.GetAllRepairs(Console.ReadLine());
+                    break;
+                case 5:// List all boat with unfinished issues
+                    engine.GetNonSailableBoats();
+                    break;
+                case 6:
+                    continueRunning = false;
+                    break;
+                default:
+                    Console.Clear();
+                    break;
+            }
         }
     }
     #endregion

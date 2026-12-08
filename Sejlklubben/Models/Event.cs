@@ -106,4 +106,3 @@ public class Event
                $"Antal deltagere: {_attendees.Count}";
     }
 }
-
