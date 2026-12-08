@@ -8,6 +8,7 @@ using Sejlklubben.Repos;
 
 public class UI
 {
+    #region Start menu
     private Engine engine = new Engine();
     int _intChoice;
     string _stringChoice = "";
@@ -48,13 +49,14 @@ public class UI
         }
     }
 
-   
+    #endregion
 
+    #region Boat menu
     private void BoatMenu()
     {
         try // Add issues counter on opening if there are any open currently
         {
-            Console.WriteLine("1.Add new boat\r\n2.Remove a boat\r\n3.Get all boats\r\n4.Get boat by id\r\n5.Edit boat\r\n6.Issues");
+            Console.WriteLine("1.Add new boat\r\n2.Remove a boat\r\n3.Get all boats\r\n4.Get boat by id\r\n5.Edit boat\r\n6.Issues\r\n7.Mark as out\r\n8.Mark as home");
             int.TryParse(Console.ReadLine(), out int choice);
 
             switch (choice)
@@ -94,24 +96,50 @@ public class UI
     {
         while (continueRunnine)
         {
+            // Make issue
+            // List issues detailed
+            // list all boats with issues
+            switch ()
+            {
+                case 1: // Mark resolved
+                    Console.WriteLine("Choose a boat by sail nr");
+                    string sailNr = Console.ReadLine();
+                    engine.GetAllNonResolvedRepairs(sailNr);
 
-        }
-        // Mark resolved
-        // Make issue
-        // List issues detailed
-        switch ()
-        {
-            case 1:
-                break;
-            case 2:
-                break;
-            case 3:
-                break;
-            default:
+                    Console.WriteLine("Choose one to mark as resolved");
+                    int.TryParse(Console.ReadLine(), out _intChoice);
+                    engine.FixedBoat(sailNr, _intChoice);
                     break;
+                case 2:
+                    Console.WriteLine("Choose a boat by sail nr");
+                    sailNr = Console.ReadLine();
+                    engine.AddNewRepair(sailNr, Console.ReadLine());
+                    break;
+                case 3:
+                    Console.WriteLine("Choose a boat by sail nr");
+                    sailNr = Console.ReadLine();
+                    engine.GetAllNonResolvedRepairs(sailNr);
+                    break;
+                case 4:
+                    Console.WriteLine("Choose a boat by sail nr");
+                    sailNr = Console.ReadLine();
+                    engine.GetAllRepairs(sailNr);
+                    break;
+                case 5:
+
+                    break;
+                case 6:
+                    continueRunnine = false;
+                    break;
+                default:
+                    break;
+            }
         }
     }
 
+    #endregion
+
+    #region Booking menu
     private void BookingMenu()
     {
         try
@@ -152,101 +180,9 @@ public class UI
     {
         throw new NotImplementedException();
     }
+    #endregion
 
-    private void EventMenu()
-    {
-        try
-        {
-            Console.WriteLine("1.Add new event\r\n2.Remove an event\r\n3.Get all events\r\n4.Get event by id\r\n5.Edit event");
-            int.TryParse(Console.ReadLine(), out int choice);
-
-            switch (choice)
-            {
-                case 1:
-                    AddNewEvent();
-                    break;
-                case 2:
-                    engine.RemoveEvent(GetIdFromUser());
-                    break;
-                case 3:
-                    Console.WriteLine(engine.GetAllEvents());
-                    break;
-                case 4: // Add error handeling
-                    int.TryParse(Console.ReadLine(), out _intChoice);
-                    Console.WriteLine(engine.GetEventById(_intChoice));
-                    break;
-                case 5:
-                    EditEvent();
-                    break;
-                default:
-                    Console.Clear();
-                    Console.WriteLine("Not a choice yet.");
-                    break;
-            }
-        }
-        catch (ArgumentException ex)
-        {
-        }
-    }
-
-    private void EditEvent()
-    {
-        try
-        {
-            Event eventChoice;
-            int.TryParse(Console.ReadLine(), out int id);
-            Console.WriteLine(engine.GetAllMembers());
-            Console.Write("Choice: ");
-            eventChoice = engine.GetEvent(id);
-
-            switch (_intChoice)
-            {
-                case 1:
-                    eventChoice.NewHeader(Console.ReadLine());
-                    break;
-                case 2:
-                    eventChoice.NewDescription(Console.ReadLine());
-                    break;
-                case 3:
-                    DateTime.TryParse(Console.ReadLine(), out DateTime newTime);
-                    eventChoice.ChangeStartDate(newTime);
-                    break;
-                case 4:
-                    DateTime.TryParse(Console.ReadLine(), out newTime);
-                    eventChoice.ChangeEndDate(newTime);
-                    break;
-                case 5:
-                    Console.Clear();
-                    Member memberChoice;
-                    int.TryParse(Console.ReadLine(), out id);
-                    Console.WriteLine(engine.GetAllMembers());
-                    Console.Write("Choice: ");
-                    memberChoice = engine.GetMember(id);
-                    eventChoice.AddAttendee(memberChoice);
-                    break;
-                case 6:
-                    Console.Clear();
-                    int.TryParse(Console.ReadLine(), out id);
-                    Console.WriteLine(engine.GetAllEventAttendees(eventChoice));
-                    Console.Write("Choice: ");
-                    memberChoice = engine.GetMember(id);
-                    eventChoice.RemoveAttendee(memberChoice);
-                    break;
-                default:
-                    Console.WriteLine("Not a valid choice.");
-                    break;
-            }
-        }
-        catch (ArgumentException ex)
-        {
-            Console.WriteLine(ex.Message);
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine(ex.Message);
-        }
-    }
-
+    #region Member menu
     private void MemberMenu()
     {
         try
@@ -329,11 +265,8 @@ public class UI
             Console.WriteLine(ex.Message);
         }
     }
-
-    private void PostMenu()
-    {
-        throw new NotImplementedException();
-    }
+    
+    
 
 
 
@@ -387,8 +320,101 @@ public class UI
         }
 
     }
+    #endregion
 
+    #region EVENT
+    private void EventMenu()
+    {
+        try
+        {
+            Console.WriteLine("1.Add new event\r\n2.Remove an event\r\n3.Get all events\r\n4.Get event by id\r\n5.Edit event");
+            int.TryParse(Console.ReadLine(), out int choice);
 
+            switch (choice)
+            {
+                case 1:
+                    AddNewEvent();
+                    break;
+                case 2:
+                    engine.RemoveEvent(GetIdFromUser());
+                    break;
+                case 3:
+                    Console.WriteLine(engine.GetAllEvents());
+                    break;
+                case 4: // Add error handeling
+                    int.TryParse(Console.ReadLine(), out _intChoice);
+                    Console.WriteLine(engine.GetEventById(_intChoice));
+                    break;
+                case 5:
+                    EditEvent();
+                    break;
+                default:
+                    Console.Clear();
+                    Console.WriteLine("Not a choice yet.");
+                    break;
+            }
+        }
+        catch (ArgumentException ex)
+        {
+        }
+    }
+    private void EditEvent()
+    {
+        try
+        {
+            Event eventChoice;
+            int.TryParse(Console.ReadLine(), out int id);
+            Console.WriteLine(engine.GetAllMembers());
+            Console.Write("Choice: ");
+            eventChoice = engine.GetEvent(id);
+
+            switch (_intChoice)
+            {
+                case 1:
+                    eventChoice.NewHeader(Console.ReadLine());
+                    break;
+                case 2:
+                    eventChoice.NewDescription(Console.ReadLine());
+                    break;
+                case 3:
+                    DateTime.TryParse(Console.ReadLine(), out DateTime newTime);
+                    eventChoice.ChangeStartDate(newTime);
+                    break;
+                case 4:
+                    DateTime.TryParse(Console.ReadLine(), out newTime);
+                    eventChoice.ChangeEndDate(newTime);
+                    break;
+                case 5:
+                    Console.Clear();
+                    Member memberChoice;
+                    int.TryParse(Console.ReadLine(), out id);
+                    Console.WriteLine(engine.GetAllMembers());
+                    Console.Write("Choice: ");
+                    memberChoice = engine.GetMember(id);
+                    eventChoice.AddAttendee(memberChoice);
+                    break;
+                case 6:
+                    Console.Clear();
+                    int.TryParse(Console.ReadLine(), out id);
+                    Console.WriteLine(engine.GetAllEventAttendees(eventChoice));
+                    Console.Write("Choice: ");
+                    memberChoice = engine.GetMember(id);
+                    eventChoice.RemoveAttendee(memberChoice);
+                    break;
+                default:
+                    Console.WriteLine("Not a valid choice.");
+                    break;
+            }
+        }
+        catch (ArgumentException ex)
+        {
+            Console.WriteLine(ex.Message);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+        }
+    }
 
     private void AddNewEvent()
     {
@@ -414,12 +440,18 @@ public class UI
         }
     }
 
+    #endregion
 
+    #region Post menu
+    private void PostMenu()
+    {
+        throw new NotImplementedException();
+    }
+
+    #endregion
     private int GetIdFromUser()
     {
         int.TryParse(Console.ReadLine(), out int id);
         return id;
     }
-
 }
-

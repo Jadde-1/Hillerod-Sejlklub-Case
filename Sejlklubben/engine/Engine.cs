@@ -101,7 +101,7 @@ public class Engine
 
     public string GetAllNonResolvedRepairs(string SailNr)
     {
-        return string.Join("", boatRepo.GetAllNonResolved(SailNr).ToString());
+        return string.Join("\r\n", boatRepo.GetAllNonResolved(SailNr).ToString());
     }
 
     public void AddNewRepair(string sailNr, string description)
