@@ -26,7 +26,7 @@ public class Repair
     public bool IsFixed { get { return _isFixed; } }
     public DateTime Discovered { get { return _discovered; } }
 
-    public void Fixed()
+    public void Fix()
     {
         _isFixed = true;
     }

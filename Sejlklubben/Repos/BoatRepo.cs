@@ -129,7 +129,7 @@ public class BoatRepo
         Boat boat = _boats.FirstOrDefault(x => x.SailNumber == sailNr);
         if (boat != null)
         {
-            boat.HasSetOff();
+            boat.SetOff();
         }
         else { throw new ArgumentException("Boat is not in repo"); }
     }
@@ -139,7 +139,7 @@ public class BoatRepo
         Boat boat = _boats.FirstOrDefault(x => x.SailNumber == sailNr);
         if (boat != null)
         {
-            boat.HasReturned();
+            boat.Return();
         }
         else { throw new ArgumentException("Boat is not in repo"); }
     }

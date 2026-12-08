@@ -69,19 +69,19 @@ public class Boat
         Repair repair = _maintenenceLog.FirstOrDefault(x => x.Id == id);
         if (repair != null)
         {
-            repair.Fixed();
+            repair.Fix();
         } else
         {
             throw new ArgumentOutOfRangeException("Repair with this ID does not exist");
         }
     }
 
-    public void HasReturned()
+    public void Return()
     {
         _isAtBay = true;
     }
 
-    public void HasSetOff()
+    public void SetOff()
     {
         _isAtBay = false;
     }
