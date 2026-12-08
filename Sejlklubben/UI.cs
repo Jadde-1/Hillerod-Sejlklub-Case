@@ -13,6 +13,7 @@ public class UI
     {
         while (true)
         {
+            Console.Clear();
             Console.WriteLine("== Menu ==");
             Console.WriteLine("1.Member data\r\n2.Boat data\r\n3.Booking\r\n4. Event\r\n5. Post");
             int.TryParse(Console.ReadLine(), out int choice);
@@ -47,7 +48,33 @@ public class UI
 
     private void BoatMenu()
     {
-        throw new NotImplementedException();
+        try
+        {
+            Console.WriteLine("1.Add new boat\r\n2.Remove a boat\r\n3.Get all boats\r\n4. Get boat by sail number\r\n5. Log a repair as Fixed\r\n6. Get repairlog from a boat\r\n7. Get all nonresolved repairs from a boat\r\n8. Log a new repair to a boat\r\n9. Mark boat as set off\r\n10. Mark a boat as returned");
+            int.TryParse(Console.ReadLine(), out int choice);
+
+            switch (choice)
+            {
+                case 1:
+                    break;
+                case 2:
+                    break;
+                case 3:
+                    break;
+                case 4:
+                    break;
+                case 5:
+                    break;
+                default:
+                    Console.Clear();
+                    Console.WriteLine("Not a choice yet.");
+                    break;
+            }
+        }
+        catch (ArgumentException ex)
+        {
+            Console.WriteLine(ex);
+        }
     }
 
     private void BookingMenu()
@@ -76,8 +103,17 @@ public class UI
                     engine.RemoveMember(GetIdFromUser());
                     break;
                 case 3:
+                    Console.Clear();
+                    Console.WriteLine(engine.GetAllMembers());
+                    Console.ReadKey();
                     break;
                 case 4:
+                    Console.Clear();
+                    Console.WriteLine(engine.GetMemberById(GetIdFromUser()));
+                    Console.ReadKey();
+                    break;
+                case 5:
+                    //mangler implimentering af edit i memberrepo først
                     break;
                 default:
                     Console.Clear();
@@ -87,6 +123,7 @@ public class UI
         }
         catch (ArgumentException ex)
         {
+            Console.WriteLine(ex);
         } 
 
     }

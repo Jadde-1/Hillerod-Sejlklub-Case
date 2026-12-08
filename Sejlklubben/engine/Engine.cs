@@ -94,6 +94,20 @@ public class Engine
         return string.Join("", boatRepo.GetAllNonResolved(SailNr).ToString());
     }
 
+    public void AddNewRepair(string sailNr, string description)
+    {
+        boatRepo.AddNewRepair(sailNr, description);
+    }
+
+    public void SetOffBoat(string sailNr)
+    {
+        boatRepo.SetOffBoat(sailNr);
+    }
+
+    public void ReturnBoat(string sailNr)
+    {
+        boatRepo.ReturnBoat(sailNr);
+    }
 
     //Booking Methods
 

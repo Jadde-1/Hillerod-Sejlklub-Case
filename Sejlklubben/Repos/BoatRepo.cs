@@ -91,6 +91,36 @@ public class BoatRepo
         return nonResolved;
     }
 
+    public void AddNewRepair(string sailNr, string description)
+    {
+        Boat boat = _boats.FirstOrDefault(x => x.SailNumber == sailNr);
+        if(boat!= null)
+        {
+            boat.NewRepair(description);
+        }
+        else { throw new ArgumentException("Boat is not in repo"); }
+    }
+
+    public void SetOffBoat(string sailNr)
+    {
+        Boat boat = _boats.FirstOrDefault(x => x.SailNumber == sailNr);
+        if (boat != null)
+        {
+            boat.HasSetOff();
+        }
+        else { throw new ArgumentException("Boat is not in repo"); }
+    }
+
+    public void ReturnBoat(string sailNr)
+    {
+        Boat boat = _boats.FirstOrDefault(x => x.SailNumber == sailNr);
+        if (boat != null)
+        {
+            boat.HasReturned();
+        }
+        else { throw new ArgumentException("Boat is not in repo"); }
+    }
+
     public override string ToString()
     {
         return string.Join("\r\n", _boats);
