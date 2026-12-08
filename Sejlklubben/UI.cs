@@ -24,8 +24,19 @@ public class UI
             continueRunning = true;
             Console.Clear();
             Console.WriteLine("== Menu ==");
-            Console.WriteLine("1.Member data\r\n2.Boat data\r\n3.Booking\r\n4.Event\r\n5.Post\r\n6.Exit program");
-            int.TryParse(Console.ReadLine(), out int choice);
+            Console.WriteLine("1.Member data\r\n" +
+                "2.Boat data\r\n" +
+                "3.Booking\r\n" +
+                "4.Event\r\n" +
+                "5.Post\r\n" +
+                "6.Exit program");
+
+            if (!int.TryParse(Console.ReadLine(), out int choice))
+            {
+                Console.WriteLine("Please write a number.");
+                Console.ReadKey();
+                continue;
+            }
 
             switch (choice)
             {
@@ -48,8 +59,8 @@ public class UI
                     Environment.Exit(0);
                     break;
                 default:
-                    Console.Clear();
-                    Console.WriteLine("Not a choice yet.");
+                    Console.WriteLine("Not a valid choice ony 1-6");
+                    Console.ReadKey();
                     break;
             }
 
@@ -64,8 +75,22 @@ public class UI
         while (continueRunning)
         {
             Console.Clear();
-            Console.WriteLine("1.Add new boat\r\n2.Remove a boat\r\n3.Get all boats\r\n4.Get boat by id\r\n5.Mark boat as set off\r\n6.Mark boat as returned\r\n7.Issues");
-            int.TryParse(Console.ReadLine(), out int choice);
+            Console.WriteLine("1.Add new boat\r\n" +
+                "2.Remove a boat\r\n" +
+                "3.Get all boats\r\n" +
+                "4.Get boat by id\r\n" +
+                "5.Mark boat as set off\r\n" +
+                "6.Mark boat as returned\r\n" +
+                "7.Maintenence\r\n" +
+                "8. Exit menu");
+
+            if (!int.TryParse(Console.ReadLine(), out int choice))
+            {
+                Console.WriteLine("Please write a number.");
+                Console.ReadKey();
+                continue;
+            }
+
             Console.Clear();
             switch (choice)
             {
@@ -77,6 +102,20 @@ public class UI
                     catch (NullReferenceException ex)
                     {
                         Console.WriteLine(ex.Message);
+                    }
+                    catch (ArgumentException ex)
+                    {
+                        Console.Clear();
+                        Console.WriteLine(ex.Message);
+                        Console.ReadKey();
+                        Console.Clear();
+                    }
+                    catch (Exception ex)
+                    {
+                        Console.Clear();
+                        Console.WriteLine(ex.Message);
+                        Console.ReadKey();
+                        Console.Clear();
                     }
                     break;
                 case 2:
@@ -158,9 +197,17 @@ public class UI
         int.TryParse(Console.ReadLine(), out int constructionYear);
         Console.Clear();
         Boat.BoatType type;
-        Console.WriteLine("1 - Sailboat \n\r2. - Jetski \n\r3. - Yacht \n\rDefault. - Fishing Boat \n\rChoose type of boat: ");
-        int.TryParse(Console.ReadLine(), out int choice);
+        Console.WriteLine("1 - Sailboat \n\r" +
+            "2. - Jetski \n\r" +
+            "3. - Yacht \n\r" +
+            "Default. - Fishing Boat \n\r" +
+            "Choose type of boat: ");
 
+        if (!int.TryParse(Console.ReadLine(), out int choice))
+        {
+            Console.WriteLine("Please write a number.");
+            Console.ReadKey();
+        }
         switch (choice)
         {
             case 1:
@@ -176,24 +223,11 @@ public class UI
                 type = Boat.BoatType.FishingBoat;
                 break;
         }
-
-        try
-        {
+        if (!string.IsNullOrEmpty(sailNumber) && !string.IsNullOrEmpty(name) && !string.IsNullOrEmpty(motor)) {
             engine.AddNewBoat(sailNumber, name, motor, boatLength, constructionYear, type);
-        }
-        catch (ArgumentException ex)
+        } else
         {
-            Console.Clear();
-            Console.WriteLine(ex.Message);
-            Console.ReadKey();
-            Console.Clear();
-        }
-        catch (Exception ex)
-        {
-            Console.Clear();
-            Console.WriteLine(ex.Message);
-            Console.ReadKey();
-            Console.Clear();
+            throw new NullReferenceException();
         }
     }
 
@@ -201,9 +235,15 @@ public class UI
     {
         while (subContinueRunning)
         {
+            Console.Clear();
             Console.WriteLine("== Boat menu ==\r\n");
 
-            Console.WriteLine("1.Mark resolved\n2.Log a repair\n3.List unfinished issues for a boat\n4.List all issues ever for a boat\n5.List all boat with unfinished issues\n6.Exit menu");
+            Console.WriteLine("1.Mark resolved\n" +
+                "2.Log a repair\n" +
+                "3.List unfinished issues for a boat\n" +
+                "4.List all issues ever for a boat\n" +
+                "5.List all boat with unfinished issues\n" +
+                "6.Exit menu");
             int.TryParse(Console.ReadLine(), out int choice);
             switch (choice)
             {
@@ -231,7 +271,6 @@ public class UI
                     subContinueRunning = false;
                     break;
                 default:
-                    Console.Clear();
                     break;
             }
         }
@@ -278,7 +317,50 @@ public class UI
 
     private void AddNewBooking()
     {
-        throw new NotImplementedException();
+        Console.Clear();
+        Console.WriteLine("Enter id of member");
+        if (!int.TryParse(Console.ReadLine(), out int choice))
+        {
+            Console.WriteLine("Please write a number.");
+            Console.ReadKey();
+        }
+        Member member = engine.GetMember(choice);
+
+        Console.Clear();
+        Console.WriteLine("What date and time do you want to rent (dd-mm-yyyy hh:mm):");
+        string date = Console.ReadLine();
+        if (!DateTime.TryParse(date, out DateTime startTime))
+        {
+
+        }
+        
+        Console.Clear();
+        Console.Write("Hvor mange timer vil du leje båden? ");
+        if (!int.TryParse(Console.ReadLine(), out int hours) || hours <= 0)
+        {
+            Console.WriteLine("Skriv et positivt antal timer.");
+            Console.ReadKey();
+            return;
+        }
+        DateTime endTime = startTime.AddHours(hours);
+        Console.Clear();
+        Console.WriteLine("What boat do you want(sail nr):");
+        Boat boat = engine.GetBoat(Console.ReadLine());
+        
+        if (!int.TryParse(Console.ReadLine(), out choice))
+        {
+            Console.WriteLine("Please write a number.");
+            Console.ReadKey();
+        }
+        
+        if (member != null && startTime > DateTime.Now && endTime > startTime && boat != null)
+        {
+            engine.AddNewBooking(member, startTime, endTime, boat);
+        }
+        else
+        {
+            throw new NullReferenceException();
+        }
     }
     #endregion
 
