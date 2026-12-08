@@ -67,7 +67,9 @@ public class UI
                     engine.RemoveBoat(engine.GetBoatById(Console.ReadLine()));
                     break;
                 case 3:
+                    Console.Clear();
                     Console.WriteLine(engine.GetAllBoats());
+
                     break;
                 case 4: // Add error handeling
                     Console.WriteLine(engine.GetBoatById(Console.ReadLine()));
@@ -85,6 +87,7 @@ public class UI
                     Console.WriteLine("Not a choice yet.");
                     break;
             }
+            Console.ReadKey();
         }
         catch (ArgumentException ex)
         {
