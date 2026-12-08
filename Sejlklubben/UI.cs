@@ -11,6 +11,7 @@ public class UI
     private Engine engine = new Engine();
     int _intChoice;
     string _stringChoice = "";
+    bool continueRunnine = true;
     public void Run()
     {
         SetUpFile setUp = new SetUpFile(engine);
@@ -91,10 +92,24 @@ public class UI
 
     private void BoatIssues()
     {
+        while (continueRunnine)
+        {
+
+        }
         // Mark resolved
         // Make issue
         // List issues detailed
-        throw new NotImplementedException();
+        switch ()
+        {
+            case 1:
+                break;
+            case 2:
+                break;
+            case 3:
+                break;
+            default:
+                    break;
+        }
     }
 
     private void BookingMenu()
