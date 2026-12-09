@@ -356,14 +356,14 @@ public class UI
         string date = Console.ReadLine();
         if (!DateTime.TryParse(date, out DateTime startTime))
         {
-            throw new ArgumentException("date was not entered correctly")
+            throw new ArgumentException("date was not entered correctly");
         }
 
         Console.Clear();
         Console.Write("How many hours would you like to book the boat for? ");
         if (!int.TryParse(Console.ReadLine(), out int hours) || hours <= 0)
         {
-            throw new ArgumentOutOfRangeException("Cannot enter a negative amount")
+            throw new ArgumentOutOfRangeException("Cannot enter a negative amount");
         }
         DateTime endTime = startTime.AddHours(hours);
         Console.Clear();
