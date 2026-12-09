@@ -11,9 +11,7 @@ public class EventRepo
 
     public void AddNewEvent(Event newEvent)
     {
-
         _events.Add(newEvent);
-        
     }
    
     public void RemoveEvent(int id)
@@ -24,7 +22,7 @@ public class EventRepo
 
     public List<Event> GetAll()
     {
-        return _events;
+        return _events.ToList();
     }
 
     public Event GetById(int id)

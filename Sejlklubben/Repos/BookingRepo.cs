@@ -16,7 +16,7 @@ public class BookingRepo
 
     public List<Booking> GetBookings()
     {
-        return _bookings;
+        return _bookings.ToList();
     }
 
     public void AddNewBooking(Booking booking)
