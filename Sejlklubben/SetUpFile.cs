@@ -57,19 +57,27 @@ public class SetUpFile
             (Boat.BoatType)0
         );
 
+
         // Event
         engine.AddNewEvent(
             "Sommerfrokost",
             "Sommerfrokost for klubbens medlemmer",
-            DateTime.Today.AddYears(2027).AddMonths(2).AddDays(10).AddHours(10),
-            DateTime.Today.AddYears(2027).AddMonths(2).AddDays(11).AddHours(15)
+            new DateTime(2027, 6, 10, 12, 0, 0),
+            new DateTime(2027, 6, 10, 16, 0, 0)
         );
 
         engine.AddNewEvent(
-            "Hygge sejlas",
-            "Sommerfrokost for klubbens medlemmer",
-            DateTime.Today.AddYears(2027).AddMonths(5).AddDays(10).AddHours(12),
-            DateTime.Today.AddYears(2027).AddMonths(5).AddDays(10).AddHours(17)
+            "Hyggesejlads",
+            "Fælles sejltur for klubbens medlemmer",
+            new DateTime(2027, 7, 15, 12, 0, 0),
+            new DateTime(2027, 7, 15, 17, 0, 0)
+        );
+
+        engine.AddNewEvent(
+            "Arbejdsdag",
+            "Vedligeholdelse af klubbens både",
+            new DateTime(2027, 4, 20, 10, 0, 0),
+            new DateTime(2027, 4, 20, 15, 0, 0)
         );
 
 
@@ -77,17 +85,18 @@ public class SetUpFile
         // Booking
         engine.AddNewBooking(
             engine.GetMember(0),
-            DateTime.Today.AddYears(2027).AddMonths(5).AddDays(10).AddHours(12),
-            DateTime.Today.AddYears(2027).AddMonths(5).AddDays(10).AddHours(17),
+            new DateTime(2027, 5, 10, 12, 0, 0),
+            new DateTime(2027, 5, 10, 17, 0, 0),
             engine.GetBoat("DAN323")
         );
 
         engine.AddNewBooking(
             engine.GetMember(1),
-            DateTime.Today.AddYears(2027).AddMonths(5).AddDays(9).AddHours(12),
-            DateTime.Today.AddYears(2027).AddMonths(5).AddDays(9).AddHours(18),
+            new DateTime(2027, 5, 9, 12, 0, 0),
+            new DateTime(2027, 5, 9, 18, 0, 0),
             engine.GetBoat("DTK543")
         );
+
 
         // Post
         engine.AddNewPost(

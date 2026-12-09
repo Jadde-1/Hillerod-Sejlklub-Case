@@ -317,7 +317,7 @@ public class UI
                     Console.WriteLine(engine.GetBookingById(GetIdFromUser()));
                     break;
                 case 5:
-                    
+                    EditEvent();
                     break;
                 case 6:
                     continueRunning = false;
@@ -675,7 +675,7 @@ public class UI
                     break;
 
                 case "2":
-                    Console.WriteLine(engine.GetPosts());
+                    Console.WriteLine(engine.GetAllPosts());
                     break;
 
                 case "3":
