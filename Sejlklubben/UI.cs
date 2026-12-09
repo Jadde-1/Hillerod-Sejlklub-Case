@@ -640,22 +640,156 @@ public class UI
     }
     #endregion
 
+
+
     #region Post Menu
-    private void PostMenu()
+
+    internal class Program
+    {
+        private bool continueRunning = true;
+        private PostRepo _postRepo = new PostRepo();
+        static void Main(string[] args)
+        {
+            Program program = new Program();
+            program.PostMenu();
+        }
+        private void PostMenu()
     {
         while (continueRunning)
         {
+            Console.WriteLine("\n--- POST MENU ---");
+            Console.WriteLine("1. Opret et nyt opslag");
+            Console.WriteLine("2. Vis alle opslag");
+            Console.WriteLine("3. Find opslag via dit medlemsID");
+            Console.WriteLine("4. Slet opslaget");
+            Console.WriteLine("5. Afslut!");
 
+            Console.Write("\nVælg: ");
+
+            switch (Console.ReadLine())
+            {
+                case "1":
+                    CreatePost();
+                    break;
+
+                case "2":
+                    ShowAllPosts();
+                    break;
+
+                case "3":
+                    ShowPostById();
+                    break;
+
+                case "4":
+                    DeletePost();
+                    break;
+
+                case "5":
+                    continueRunning = false;
+                    break;
+
+                default:
+                    Console.WriteLine("Dette er et ugyldigt valg.");
+                    break;
+            }
         }
     }
     #endregion
+        private void CreatePost()
+        {
+            Console.Write("Indtast overskrift: ");
+            string header = Console.ReadLine();
 
+            Console.Write("Indtast tekst: ");
+            string text = Console.ReadLine();
 
-    private int GetIdFromUser()
-    {
-        int.TryParse(Console.ReadLine(), out int id);
-        return id;
+            Console.WriteLine("Indtast venligstmedlem ID: ");
+            int memberId = GetIdFromUser();
+
+            Member member = null;
+
+            if (member == null)
+            {
+                Console.WriteLine("Medlemmet kunne ikke findes.");
+                return;
+            }
+            Post post = new Post(header, text, member);
+
+            _postRepo.AddNewPost(post);
+
+            Console.WriteLine("Opslaget er oprettet!");
+        }
+
+        #region Show All Posts
+
+        private void ShowAllPosts()
+        {
+            List<Post> posts = _postRepo.GetAll();
+
+            if (posts.Count == 0)
+            {
+                Console.WriteLine("Der findes ingen opslag, prøv noget andet.");
+                return;
+            }
+
+            foreach (Post post in posts)
+            {
+                Console.WriteLine(post);
+            }
+        }
+        #endregion
+        #region Show Post By ID
+
+        private void ShowPostById()
+        {
+            Console.Write("Indtast opslagets ID: ");
+            int id = GetIdFromUser();
+
+            try
+            {
+                Post post = _postRepo.GetById(id);
+                Console.WriteLine(post);
+            }
+            catch (InvalidOperationException ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+        }
+
+        #endregion
+        #region Delete Post
+
+        private void DeletePost()
+        {
+            Console.Write("Indtast ID på opslaget: ");
+            int id = GetIdFromUser();
+
+            try
+            {
+                _postRepo.RemovePost(id);
+                Console.WriteLine("Opslag slettet!");
+            }
+            catch (InvalidOperationException ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+        }
+
+        #endregion
+        #region Get ID From User
+
+        private int GetIdFromUser()
+        {
+            int id;
+
+            while (!int.TryParse(Console.ReadLine(), out id))
+            {
+                Console.Write("Dette er ugyldigt ID. Du skal prøve igen!: ");
+            }
+
+            return id;
+        }
+        #endregion
     }
-
 }
 
