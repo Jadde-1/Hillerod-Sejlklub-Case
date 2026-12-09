@@ -769,6 +769,7 @@ public class UI
     private int GetIdFromUser()
     {
         int id;
+        Console.WriteLine("Enter a number:");
         while (!int.TryParse(Console.ReadLine(), out id))
         {
             Console.Write("Dette er ugyldigt ID. Du skal prøve igen!: ");
