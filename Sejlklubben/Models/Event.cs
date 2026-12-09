@@ -49,7 +49,14 @@ public class Event
 
     public void NewHeader(string header)
     {
-        _header = header;
+        if (!string.IsNullOrEmpty(header))
+        {
+            _header = header;
+        } else
+        {
+            throw new ArgumentException("The header can not be null or empty");
+        }
+        
     }
 
     public void AddAttendee(Member member)
@@ -93,6 +100,7 @@ public class Event
         {
             _description = input;
         }
+        else { throw new ArgumentException("Input can not be empty or null"); }
     }
 
 
