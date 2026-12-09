@@ -308,17 +308,16 @@ public class UI
                     AddNewBooking();
                     break;
                 case 2:
-                    engine.RemoveEvent(GetIdFromUser());
+                    engine.RemoveBooking(GetIdFromUser());
                     break;
                 case 3:
-                    Console.WriteLine(engine.GetAllEvents());
+                    Console.WriteLine(engine.GetBookings());
                     break;
                 case 4: // Add error handeling
-                    int.TryParse(Console.ReadLine(), out _intChoice);
-                    Console.WriteLine(engine.GetEventById(_intChoice));
+                    Console.WriteLine(engine.GetBookingById(GetIdFromUser()));
                     break;
                 case 5:
-                    EditEvent();
+                    
                     break;
                 case 6:
                     continueRunning = false;
@@ -530,8 +529,7 @@ public class UI
                     Console.WriteLine(engine.GetAllMembers());
                     break;
                 case 4: // Add error handeling
-                    int.TryParse(Console.ReadLine(), out _intChoice);
-                    Console.WriteLine(engine.GetMemberById(_intChoice));
+                    Console.WriteLine(engine.GetMemberById(GetIdFromUser()));
                     break;
                 case 5:
                     // EditUser
