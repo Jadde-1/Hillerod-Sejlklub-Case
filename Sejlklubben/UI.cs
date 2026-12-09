@@ -231,9 +231,11 @@ public class UI
                 type = Boat.BoatType.FishingBoat;
                 break;
         }
-        if (!string.IsNullOrEmpty(sailNumber) && !string.IsNullOrEmpty(name) && !string.IsNullOrEmpty(motor)) {
+        if (!string.IsNullOrEmpty(sailNumber) && !string.IsNullOrEmpty(name) && !string.IsNullOrEmpty(motor))
+        {
             engine.AddNewBoat(sailNumber, name, motor, boatLength, constructionYear, type);
-        } else
+        }
+        else
         {
             throw new NullReferenceException();
         }
@@ -294,11 +296,11 @@ public class UI
         while (continueRunning)
         {
             Console.Clear();
-            Console.WriteLine("1.Add new event\r\n" +
-                "2.Remove an event\r\n" +
-                "3.Get all events\r\n" +
-                "4.Get event by id\r\n" +
-                "5.Edit event\r\n" +
+            Console.WriteLine("1.Add new Booking\r\n" +
+                "2.Remove a booking\r\n" +
+                "3.Get all bookings\r\n" +
+                "4.Get booking by id\r\n" +
+                "5.Edit booking\r\n" +
                 "6.Exit menu");
             int.TryParse(Console.ReadLine(), out int choice);
 
@@ -308,7 +310,15 @@ public class UI
                     AddNewBooking();
                     break;
                 case 2:
-                    engine.RemoveBooking(GetIdFromUser());
+                    try
+                    {
+                        engine.RemoveBooking(GetIdFromUser());
+                    }
+                    catch (ArgumentOutOfRangeException ex)
+                    {
+                        Console.WriteLine(ex.Message);
+                    }
+
                     break;
                 case 3:
                     Console.WriteLine(engine.GetBookings());
@@ -346,28 +356,26 @@ public class UI
         string date = Console.ReadLine();
         if (!DateTime.TryParse(date, out DateTime startTime))
         {
-            // need help setting date via input ##########################################################
+            throw new ArgumentException("date was not entered correctly")
         }
-        
+
         Console.Clear();
-        Console.Write("Hvor mange timer vil du leje båden? ");
+        Console.Write("How many hours would you like to book the boat for? ");
         if (!int.TryParse(Console.ReadLine(), out int hours) || hours <= 0)
         {
-            Console.WriteLine("Skriv et positivt antal timer.");
-            Console.ReadKey();
-            return;
+            throw new ArgumentOutOfRangeException("Cannot enter a negative amount")
         }
         DateTime endTime = startTime.AddHours(hours);
         Console.Clear();
         Console.WriteLine("What boat do you want(sail nr):");
         Boat boat = engine.GetBoat(Console.ReadLine());
-        
+
         if (!int.TryParse(Console.ReadLine(), out choice))
         {
             Console.WriteLine("Please write a number.");
             Console.ReadKey();
         }
-        
+
         if (member != null && startTime > DateTime.Now && endTime > startTime && boat != null)
         {
             engine.AddNewBooking(member, startTime, endTime, boat);
@@ -404,7 +412,7 @@ public class UI
                 case 3:
                     Console.WriteLine(engine.GetAllEvents());
                     break;
-                case 4: // Add error handeling
+                case 4:
                     int.TryParse(Console.ReadLine(), out _intChoice);
                     Console.WriteLine(engine.GetEventById(_intChoice));
                     break;
@@ -421,64 +429,92 @@ public class UI
             }
             Console.ReadKey();
         }
-
     }
 
     private void EditEvent()
     {
-        try
-        {
-            Event eventChoice;
-            int.TryParse(Console.ReadLine(), out int id);
-            Console.WriteLine(engine.GetAllMembers());
-            Console.Write("Choice: ");
-            eventChoice = engine.GetEvent(id);
+        Event eventChoice;
+        int.TryParse(Console.ReadLine(), out int id);
+        Console.WriteLine(engine.GetAllMembers());
+        Console.Write("Choice: ");
+        eventChoice = engine.GetEvent(id);
 
-            switch (_intChoice)
-            {
-                case 1:
+        switch (_intChoice)
+        {
+            case 1:
+                try
+                {
                     eventChoice.NewHeader(Console.ReadLine());
-                    break;
-                case 2:
+                }
+                catch (ArgumentException)
+                {
+                    Console.WriteLine();
+                }
+                break;
+            case 2:
+                try
+                {
                     eventChoice.NewDescription(Console.ReadLine());
-                    break;
-                case 3:
-                    DateTime.TryParse(Console.ReadLine(), out DateTime newTime);
+                }
+                catch (ArgumentException ex)
+                {
+                    Console.WriteLine(ex.Message);
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine(ex.Message);
+                }
+                break;
+            case 3:
+                DateTime.TryParse(Console.ReadLine(), out DateTime newTime);
+                try
+                {
                     eventChoice.ChangeStartDate(newTime);
-                    break;
-                case 4:
-                    DateTime.TryParse(Console.ReadLine(), out newTime);
+                }
+                catch (ArgumentException ex)
+                {
+                    Console.WriteLine(ex.Message);
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine(ex.Message);
+                }
+                break;
+            case 4:
+                DateTime.TryParse(Console.ReadLine(), out newTime);
+                try
+                {
                     eventChoice.ChangeEndDate(newTime);
-                    break;
-                case 5:
-                    Console.Clear();
-                    Member memberChoice;
-                    int.TryParse(Console.ReadLine(), out id);
-                    Console.WriteLine(engine.GetAllMembers());
-                    Console.Write("Choice: ");
-                    memberChoice = engine.GetMember(id);
-                    eventChoice.AddAttendee(memberChoice);
-                    break;
-                case 6:
-                    Console.Clear();
-                    int.TryParse(Console.ReadLine(), out id);
-                    Console.WriteLine(engine.GetAllEventAttendees(eventChoice));
-                    Console.Write("Choice: ");
-                    memberChoice = engine.GetMember(id);
-                    eventChoice.RemoveAttendee(memberChoice);
-                    break;
-                default:
-                    Console.WriteLine("Not a valid choice.");
-                    break;
-            }
-        }
-        catch (ArgumentException ex)
-        {
-            Console.WriteLine(ex.Message);
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine(ex.Message);
+                }
+                catch (ArgumentException ex)
+                {
+                    Console.WriteLine(ex.Message);
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine(ex.Message);
+                }
+                break;
+            case 5:
+                Console.Clear();
+                Member memberChoice;
+                int.TryParse(Console.ReadLine(), out id);
+                Console.WriteLine(engine.GetAllMembers());
+                Console.Write("Choice: ");
+                memberChoice = engine.GetMember(id);
+                eventChoice.AddAttendee(memberChoice);
+                break;
+            case 6:
+                Console.Clear();
+                int.TryParse(Console.ReadLine(), out id);
+                Console.WriteLine(engine.GetAllEventAttendees(eventChoice));
+                Console.Write("Choice: ");
+                memberChoice = engine.GetMember(id);
+                eventChoice.RemoveAttendee(memberChoice);
+                break;
+            default:
+                Console.WriteLine("Not a valid choice.");
+                break;
         }
     }
 
@@ -660,13 +696,13 @@ public class UI
         while (continueRunning)
         {
             Console.WriteLine("\n--- POST MENU ---");
-            Console.WriteLine("1. Opret et nyt opslag");
-            Console.WriteLine("2. Vis alle opslag");
-            Console.WriteLine("3. Find opslag via dit medlemsID");
-            Console.WriteLine("4. Slet opslaget");
-            Console.WriteLine("5. Afslut!");
+            Console.WriteLine("1.Make new post");
+            Console.WriteLine("2.View all posts");
+            Console.WriteLine("3.Find all post by a user");
+            Console.WriteLine("4.Delete post");
+            Console.WriteLine("5.Exit menu!");
 
-            Console.Write("\nVælg: ");
+            Console.Write("\nChoice: ");
 
             switch (Console.ReadLine())
             {
@@ -689,43 +725,41 @@ public class UI
                 case "5":
                     continueRunning = false;
                     break;
-
                 default:
-                    Console.WriteLine("Dette er et ugyldigt valg.");
+                    Console.WriteLine("Invalid choice!.");
                     break;
             }
         }
     }
     private void CreatePost()
     {
-        Console.Write("Indtast overskrift: ");
+        Console.Write("Choose a header: ");
         string header = Console.ReadLine();
 
-        Console.Write("Indtast tekst: ");
+        Console.Write("Write text: ");
         string text = Console.ReadLine();
 
-        Console.WriteLine("Indtast venligstmedlem ID: ");
+        Console.WriteLine("Write your account id: ");
         int memberId = GetIdFromUser();
 
-
-        engine.AddNewPost(header, text, memberId);
-
-        Console.WriteLine("Opslaget er oprettet!");
+        if (!string.IsNullOrEmpty(header) && !string.IsNullOrEmpty(text))
+        {
+            engine.AddNewPost(header, text, memberId);
+        }
+        Console.WriteLine("Post made!");
     }
 
 
     #endregion
-    #region Get ID From User
 
+    #region Get ID From User
     private int GetIdFromUser()
     {
         int id;
-
         while (!int.TryParse(Console.ReadLine(), out id))
         {
             Console.Write("Dette er ugyldigt ID. Du skal prøve igen!: ");
         }
-
         return id;
     }
     #endregion
