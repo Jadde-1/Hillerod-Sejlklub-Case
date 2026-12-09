@@ -294,7 +294,12 @@ public class UI
         while (continueRunning)
         {
             Console.Clear();
-            Console.WriteLine("1.Add new booking\r\n2.Remove a booking\r\n3.Get all bookings\r\n4.Get booking by id\r\n5.Edit booking boat\r\n6.Change booking date");
+            Console.WriteLine("1.Add new event\r\n" +
+                "2.Remove an event\r\n" +
+                "3.Get all events\r\n" +
+                "4.Get event by id\r\n" +
+                "5.Edit event\r\n" +
+                "6.Exit menu");
             int.TryParse(Console.ReadLine(), out int choice);
 
             switch (choice)
@@ -309,11 +314,10 @@ public class UI
                     Console.WriteLine(engine.GetBookings());
                     break;
                 case 4: // Add error handeling
-                    int.TryParse(Console.ReadLine(), out _intChoice);
-                    Console.WriteLine(engine.GetBookingById(_intChoice));
+                    Console.WriteLine(engine.GetBookingById(GetIdFromUser()));
                     break;
                 case 5:
-                    EditEvent();
+                    
                     break;
                 case 6:
                     continueRunning = false;
@@ -381,7 +385,12 @@ public class UI
         while (continueRunning)
         {
             Console.Clear();
-            Console.WriteLine("1.Add new event\r\n2.Remove an event\r\n3.Get all events\r\n4.Get event by id\r\n5.Edit event");
+            Console.WriteLine("1.Add new event\r\n" +
+                "2.Remove an event\r\n" +
+                "3.Get all events\r\n" +
+                "4.Get event by id\r\n" +
+                "5.Edit event\r\n" +
+                "6.Exit menu");
             int.TryParse(Console.ReadLine(), out int choice);
             Console.Clear();
             switch (choice)
@@ -401,6 +410,9 @@ public class UI
                     break;
                 case 5:
                     EditEvent();
+                    break;
+                case 6:
+                    continueRunning = false;
                     break;
                 default:
                     Console.Clear();
@@ -502,7 +514,7 @@ public class UI
         while (continueRunning)
         {
             Console.Clear();
-            Console.WriteLine("1.Add new member\r\n2.Remove a member\r\n3.Get all accounts\r\n4.Get account by id\r\n5.Edit user");
+            Console.WriteLine("1.Add new member\r\n2.Remove a member\r\n3.Get all accounts\r\n4.Get account by id\r\n5.Edit user\r\n6.Exit menu");
             int.TryParse(Console.ReadLine(), out int choice);
             Console.Clear();
             switch (choice)
@@ -639,22 +651,84 @@ public class UI
     }
     #endregion
 
+
+
     #region Post Menu
+
     private void PostMenu()
     {
         while (continueRunning)
         {
+            Console.WriteLine("\n--- POST MENU ---");
+            Console.WriteLine("1. Opret et nyt opslag");
+            Console.WriteLine("2. Vis alle opslag");
+            Console.WriteLine("3. Find opslag via dit medlemsID");
+            Console.WriteLine("4. Slet opslaget");
+            Console.WriteLine("5. Afslut!");
 
+            Console.Write("\nVælg: ");
+
+            switch (Console.ReadLine())
+            {
+                case "1":
+                    CreatePost();
+                    break;
+
+                case "2":
+                    Console.WriteLine(engine.GetAllPosts());
+                    break;
+
+                case "3":
+                    Console.WriteLine(engine.GetPostsById(GetIdFromUser()));
+                    break;
+
+                case "4":
+                    engine.RemovePost(GetIdFromUser());
+                    break;
+
+                case "5":
+                    continueRunning = false;
+                    break;
+
+                default:
+                    Console.WriteLine("Dette er et ugyldigt valg.");
+                    break;
+            }
         }
     }
-    #endregion
+    private void CreatePost()
+    {
+        Console.Write("Indtast overskrift: ");
+        string header = Console.ReadLine();
 
+        Console.Write("Indtast tekst: ");
+        string text = Console.ReadLine();
+
+        Console.WriteLine("Indtast venligstmedlem ID: ");
+        int memberId = GetIdFromUser();
+
+
+        engine.AddNewPost(header, text, memberId);
+
+        Console.WriteLine("Opslaget er oprettet!");
+    }
+
+
+    #endregion
+    #region Get ID From User
 
     private int GetIdFromUser()
     {
-        int.TryParse(Console.ReadLine(), out int id);
+        int id;
+
+        while (!int.TryParse(Console.ReadLine(), out id))
+        {
+            Console.Write("Dette er ugyldigt ID. Du skal prøve igen!: ");
+        }
+
         return id;
     }
-
+    #endregion
 }
+
 

@@ -12,7 +12,6 @@ namespace Sejlklubben.engine;
 
 public class Engine
 {
-    
     private BoatRepo boatRepo = new BoatRepo();
     private BookingRepo bookingRepo = new BookingRepo();
     private EventRepo eventRepo = new EventRepo();
