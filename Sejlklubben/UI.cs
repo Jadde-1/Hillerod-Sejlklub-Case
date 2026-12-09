@@ -294,11 +294,11 @@ public class UI
         while (continueRunning)
         {
             Console.Clear();
-            Console.WriteLine("1.Add new event\r\n" +
-                "2.Remove an event\r\n" +
-                "3.Get all events\r\n" +
-                "4.Get event by id\r\n" +
-                "5.Edit event\r\n" +
+            Console.WriteLine("1.Add new Booking\r\n" +
+                "2.Remove a booking\r\n" +
+                "3.Get all bookings\r\n" +
+                "4.Get booking by id\r\n" +
+                "5.Edit booking\r\n" +
                 "6.Exit menu");
             int.TryParse(Console.ReadLine(), out int choice);
 
@@ -353,16 +353,14 @@ public class UI
         string date = Console.ReadLine();
         if (!DateTime.TryParse(date, out DateTime startTime))
         {
-            // need help setting date via input ##########################################################
+            throw new ArgumentException("date was not entered correctly")
         }
         
         Console.Clear();
-        Console.Write("Hvor mange timer vil du leje båden? ");
+        Console.Write("How many hours would you like to book the boat for? ");
         if (!int.TryParse(Console.ReadLine(), out int hours) || hours <= 0)
         {
-            Console.WriteLine("Skriv et positivt antal timer.");
-            Console.ReadKey();
-            return;
+            throw new ArgumentOutOfRangeException("Cannot enter a negative amount")
         }
         DateTime endTime = startTime.AddHours(hours);
         Console.Clear();
