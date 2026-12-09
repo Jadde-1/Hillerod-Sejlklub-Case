@@ -337,6 +337,7 @@ public class UI
                     Console.WriteLine("Not a choice yet.");
                     break;
             }
+            Console.ReadKey();
         }
     }
 
@@ -695,6 +696,7 @@ public class UI
     {
         while (continueRunning)
         {
+            Console.Clear();
             Console.WriteLine("\n--- POST MENU ---");
             Console.WriteLine("1.Make new post");
             Console.WriteLine("2.View all posts");
@@ -711,7 +713,7 @@ public class UI
                     break;
 
                 case "2":
-                    Console.WriteLine(engine.GetAllPosts());
+                    Console.WriteLine(engine.GetPosts());
                     break;
 
                 case "3":
@@ -729,6 +731,7 @@ public class UI
                     Console.WriteLine("Invalid choice!.");
                     break;
             }
+            Console.ReadKey();
         }
     }
     private void CreatePost()

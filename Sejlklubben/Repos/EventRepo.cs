@@ -22,7 +22,7 @@ public class EventRepo
 
     public List<Event> GetAll()
     {
-        return _events.ToList();
+        return new List<Event>(_events);
     }
 
     public Event GetById(int id)

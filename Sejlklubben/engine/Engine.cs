@@ -222,13 +222,16 @@ public class Engine
 
     public string GetPosts()
     {
-        return postRepo.ToString();
+        if (postRepo.GetAll() != null)
+        {
+            return string.Join("\r\n", postRepo.GetAll());
+        }
+        else
+        {
+            return "There are no posts in the system";
+        }
     }
 
-    public string GetAllPosts()
-    {
-        return string.Join("\r\n", postRepo.GetAll().ToString());
-    }
 
     public string GetPostsById(int id)
     {
@@ -262,7 +265,14 @@ public class Engine
 
     public string GetAllEvents()
     {
-        return string.Join("\r\n", eventRepo.GetAll().ToString());
+        if (eventRepo.GetAll() != null)
+        {
+            return string.Join("\r\n", eventRepo.GetAll());
+        }
+        else
+        {
+            return "There are no events in the system";
+        }
     }
 
     public string GetEventById(int id)
