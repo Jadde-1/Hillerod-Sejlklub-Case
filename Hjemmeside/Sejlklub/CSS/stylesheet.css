@@ -145,3 +145,69 @@ footer {
         width: 100%;
     }
 }
+
+
+/* Opslag */
+
+.opslag-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.opslag-item {
+    background-color: white;
+    padding: 25px;
+    width: 200px;
+    border-radius: 8px;
+}
+
+    .opslag-item h3 {
+        color: #000080;
+    }
+
+    .opslag-item p {
+        color: darkblue;
+        line-height: 1.5;
+    }
+
+    .opslag-item:hover {
+        background-color: #dcecf1;
+    }
+
+/* begivenheder */
+.begivenheder-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.begivenhed-item {
+    background-color: white;
+    padding: 25px;
+    width: 200px;
+    border-radius: 8px;
+}
+
+    .begivenhed-item h3 {
+        color: #000080;
+    }
+
+    .begivenhed-item p {
+        color: darkblue;
+    }
+header a {
+    color: white;
+    text-decoration: none;
+}
+
+    header a:visited {
+        color: white;
+    }
+
+    header a:hover {
+        color: lightblue;
+    }
