@@ -43,5 +43,3 @@ public class EventRepo
         return string.Join("\n", _events);
     }
 }
-
-//NOTE TIL JASPER OG JOHANNES I SKAL LAVE EN EDIT METODE KUN JER!!

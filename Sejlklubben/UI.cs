@@ -685,6 +685,13 @@ public class UI
             Console.ReadKey();
             Console.Clear();
         }
+        catch (NullReferenceException ex)
+        {
+            Console.Clear();
+            Console.WriteLine(ex.Message);
+            Console.ReadKey();
+            Console.Clear();
+        }
         catch (Exception ex)
         {
             Console.WriteLine(ex.Message);
