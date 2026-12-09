@@ -8,7 +8,7 @@ using Sejlklubben.Repos;
 
 public class UI
 {
-    #region Stat menu
+    #region Start menu
     private Engine engine = new Engine();
     int _intChoice;
     string _stringChoice = "";
@@ -220,7 +220,7 @@ public class UI
     {
         try
         {
-            Console.WriteLine("1.Add new event\r\n2.Remove an event\r\n3.Get all events\r\n4.Get event by id\r\n5.Edit event");
+            Console.WriteLine("1.Add new booking\r\n2.Remove a booking\r\n3.Get all bookings\r\n4.Get booking by id\r\n5.Edit booking");
             int.TryParse(Console.ReadLine(), out int choice);
 
             switch (choice)
