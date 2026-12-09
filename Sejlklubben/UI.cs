@@ -675,7 +675,7 @@ public class UI
                     break;
 
                 case "2":
-                    Console.WriteLine(engine.GetPosts());
+                    Console.WriteLine(engine.GetAllPosts());
                     break;
 
                 case "3":
