@@ -309,11 +309,10 @@ public class UI
                     Console.WriteLine(engine.GetBookings());
                     break;
                 case 4: // Add error handeling
-                    int.TryParse(Console.ReadLine(), out _intChoice);
-                    Console.WriteLine(engine.GetBookingById(_intChoice));
+                    Console.WriteLine(engine.GetBookingById(GetIdFromUser()));
                     break;
                 case 5:
-                    EditEvent();
+                    
                     break;
                 case 6:
                     continueRunning = false;
