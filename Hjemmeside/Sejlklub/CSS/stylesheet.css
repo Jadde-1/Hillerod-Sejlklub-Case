@@ -59,16 +59,17 @@ nav a {
 
 /* Billede */
 .billede {
-    text-align: center;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
     padding: 30px;
 }
 
     .billede img {
-        width: 70%;
-        max-width: 700px;
+        width: 40%;
+        max-width: 600px;
         border-radius: 8px;
     }
-
 
 
 /* Om klubben */

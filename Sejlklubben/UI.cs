@@ -551,7 +551,12 @@ public class UI
         while (continueRunning)
         {
             Console.Clear();
-            Console.WriteLine("1.Add new member\r\n2.Remove a member\r\n3.Get all accounts\r\n4.Get account by id\r\n5.Edit user\r\n6.Exit menu");
+            Console.WriteLine("1.Add new member\r\n" +
+                "2.Remove a member\r\n" +
+                "3.Get all accounts\r\n" +
+                "4.Get account by id\r\n" +
+                "5.Edit user\r\n" +
+                "6.Exit menu");
             int.TryParse(Console.ReadLine(), out int choice);
             Console.Clear();
             switch (choice)
@@ -687,8 +692,6 @@ public class UI
 
     }
     #endregion
-
-
 
     #region Post Menu
 

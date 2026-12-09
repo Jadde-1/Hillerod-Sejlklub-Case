@@ -34,7 +34,14 @@ public class MemberRepo
 
     public Member GetById(int id)
     {
-        return _members[id];
+        if (_members.Find(x => x.Id == id) != null)
+        {
+            return _members.Find(x => x.Id == id);
+        } else
+        {
+            throw new ArgumentException("A user with the id " + id +" does not excist.");
+        }
+        
     }
 
     public override string ToString()
