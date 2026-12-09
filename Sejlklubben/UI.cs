@@ -294,7 +294,12 @@ public class UI
         while (continueRunning)
         {
             Console.Clear();
-            Console.WriteLine("1.Add new event\r\n2.Remove an event\r\n3.Get all events\r\n4.Get event by id\r\n5.Edit event");
+            Console.WriteLine("1.Add new event\r\n" +
+                "2.Remove an event\r\n" +
+                "3.Get all events\r\n" +
+                "4.Get event by id\r\n" +
+                "5.Edit event\r\n" +
+                "6.Exit menu");
             int.TryParse(Console.ReadLine(), out int choice);
 
             switch (choice)
@@ -303,17 +308,16 @@ public class UI
                     AddNewBooking();
                     break;
                 case 2:
-                    engine.RemoveEvent(GetIdFromUser());
+                    engine.RemoveBooking(GetIdFromUser());
                     break;
                 case 3:
-                    Console.WriteLine(engine.GetAllEvents());
+                    Console.WriteLine(engine.GetBookings());
                     break;
                 case 4: // Add error handeling
-                    int.TryParse(Console.ReadLine(), out _intChoice);
-                    Console.WriteLine(engine.GetEventById(_intChoice));
+                    Console.WriteLine(engine.GetBookingById(GetIdFromUser()));
                     break;
                 case 5:
-                    EditEvent();
+                    
                     break;
                 case 6:
                     continueRunning = false;
@@ -381,7 +385,12 @@ public class UI
         while (continueRunning)
         {
             Console.Clear();
-            Console.WriteLine("1.Add new event\r\n2.Remove an event\r\n3.Get all events\r\n4.Get event by id\r\n5.Edit event");
+            Console.WriteLine("1.Add new event\r\n" +
+                "2.Remove an event\r\n" +
+                "3.Get all events\r\n" +
+                "4.Get event by id\r\n" +
+                "5.Edit event\r\n" +
+                "6.Exit menu");
             int.TryParse(Console.ReadLine(), out int choice);
             Console.Clear();
             switch (choice)
@@ -401,6 +410,9 @@ public class UI
                     break;
                 case 5:
                     EditEvent();
+                    break;
+                case 6:
+                    continueRunning = false;
                     break;
                 default:
                     Console.Clear();
@@ -502,7 +514,7 @@ public class UI
         while (continueRunning)
         {
             Console.Clear();
-            Console.WriteLine("1.Add new member\r\n2.Remove a member\r\n3.Get all accounts\r\n4.Get account by id\r\n5.Edit user");
+            Console.WriteLine("1.Add new member\r\n2.Remove a member\r\n3.Get all accounts\r\n4.Get account by id\r\n5.Edit user\r\n6.Exit menu");
             int.TryParse(Console.ReadLine(), out int choice);
             Console.Clear();
             switch (choice)
@@ -517,8 +529,7 @@ public class UI
                     Console.WriteLine(engine.GetAllMembers());
                     break;
                 case 4: // Add error handeling
-                    int.TryParse(Console.ReadLine(), out _intChoice);
-                    Console.WriteLine(engine.GetMemberById(_intChoice));
+                    Console.WriteLine(engine.GetMemberById(GetIdFromUser()));
                     break;
                 case 5:
                     // EditUser
