@@ -294,7 +294,12 @@ public class UI
         while (continueRunning)
         {
             Console.Clear();
-            Console.WriteLine("1.Add new event\r\n2.Remove an event\r\n3.Get all events\r\n4.Get event by id\r\n5.Edit event");
+            Console.WriteLine("1.Add new event\r\n" +
+                "2.Remove an event\r\n" +
+                "3.Get all events\r\n" +
+                "4.Get event by id\r\n" +
+                "5.Edit event\r\n" +
+                "6.Exit menu");
             int.TryParse(Console.ReadLine(), out int choice);
 
             switch (choice)
@@ -381,7 +386,12 @@ public class UI
         while (continueRunning)
         {
             Console.Clear();
-            Console.WriteLine("1.Add new event\r\n2.Remove an event\r\n3.Get all events\r\n4.Get event by id\r\n5.Edit event");
+            Console.WriteLine("1.Add new event\r\n" +
+                "2.Remove an event\r\n" +
+                "3.Get all events\r\n" +
+                "4.Get event by id\r\n" +
+                "5.Edit event\r\n" +
+                "6.Exit menu");
             int.TryParse(Console.ReadLine(), out int choice);
             Console.Clear();
             switch (choice)
@@ -401,6 +411,9 @@ public class UI
                     break;
                 case 5:
                     EditEvent();
+                    break;
+                case 6:
+                    continueRunning = false;
                     break;
                 default:
                     Console.Clear();
@@ -502,7 +515,7 @@ public class UI
         while (continueRunning)
         {
             Console.Clear();
-            Console.WriteLine("1.Add new member\r\n2.Remove a member\r\n3.Get all accounts\r\n4.Get account by id\r\n5.Edit user");
+            Console.WriteLine("1.Add new member\r\n2.Remove a member\r\n3.Get all accounts\r\n4.Get account by id\r\n5.Edit user\r\n6.Exit menu");
             int.TryParse(Console.ReadLine(), out int choice);
             Console.Clear();
             switch (choice)
