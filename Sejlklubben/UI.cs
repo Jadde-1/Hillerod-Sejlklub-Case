@@ -705,7 +705,7 @@ public class UI
             }
         }
     }
-    #endregion
+
         private void CreatePost()
         {
             Console.Write("Indtast overskrift: ");
@@ -730,7 +730,6 @@ public class UI
 
             Console.WriteLine("Opslaget er oprettet!");
         }
-
 
 
         private void ShowAllPosts()
@@ -784,9 +783,8 @@ public class UI
             }
         }
 
-        #endregion
-        #region Get ID From User
 
+        #endregion
         private int GetIdFromUser()
         {
             int id;
@@ -798,7 +796,7 @@ public class UI
 
             return id;
         }
-        #endregion
+        
     }
 }
 
