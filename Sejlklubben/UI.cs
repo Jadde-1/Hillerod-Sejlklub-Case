@@ -731,7 +731,7 @@ public class UI
             Console.WriteLine("Opslaget er oprettet!");
         }
 
-        #region Show All Posts
+
 
         private void ShowAllPosts()
         {
@@ -748,8 +748,7 @@ public class UI
                 Console.WriteLine(post);
             }
         }
-        #endregion
-        #region Show Post By ID
+
 
         private void ShowPostById()
         {
@@ -767,8 +766,7 @@ public class UI
             }
         }
 
-        #endregion
-        #region Delete Post
+
 
         private void DeletePost()
         {
