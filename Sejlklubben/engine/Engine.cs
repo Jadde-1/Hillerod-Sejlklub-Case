@@ -205,7 +205,7 @@ public class Engine
     //Post methods
     public void AddNewPost(string header, string text, int id)
     {
-        if (!string.IsNullOrEmpty(header) && !string.IsNullOrEmpty(text))
+        if (!string.IsNullOrEmpty(header) && !string.IsNullOrEmpty(text) && memberRepo.GetById(id) != null)
         {
             postRepo.AddNewPost(new Post(header, text, memberRepo.GetById(id)));
         }

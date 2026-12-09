@@ -308,7 +308,14 @@ public class UI
                     AddNewBooking();
                     break;
                 case 2:
-                    engine.RemoveBooking(GetIdFromUser());
+                    try
+                    {
+                        engine.RemoveBooking(GetIdFromUser());
+                    } catch (ArgumentOutOfRangeException ex)
+                    {
+                        Console.WriteLine(ex.Message);
+                    }
+                    
                     break;
                 case 3:
                     Console.WriteLine(engine.GetBookings());
@@ -707,9 +714,10 @@ public class UI
         Console.WriteLine("Indtast venligstmedlem ID: ");
         int memberId = GetIdFromUser();
 
-
-        engine.AddNewPost(header, text, memberId);
-
+        if (!string.IsNullOrEmpty(header) && !string.IsNullOrEmpty(text))
+        {
+            engine.AddNewPost(header, text, memberId);
+        }
         Console.WriteLine("Opslaget er oprettet!");
     }
 

@@ -33,7 +33,7 @@ public class BookingRepo
         }
         else
         {
-            throw new ArgumentException("Booking is not in repo");
+            throw new ArgumentOutOfRangeException("Booking is not in repo");
         }
     }
 
