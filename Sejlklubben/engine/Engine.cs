@@ -42,6 +42,9 @@ public class Engine
     public string GetAllMembers()
     { // Makes the list into a string separated with a new line
         if (memberRepo.GetMember != null)
+        {
+            
+        }
         return string.Join("\r\n", memberRepo.GetAll());
     }
 
