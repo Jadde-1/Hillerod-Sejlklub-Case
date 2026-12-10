@@ -146,6 +146,34 @@ public class Engine
         }
     }
 
+    public string GetMissingBoats()
+    {
+        string boatsMissing = "";
+        // Kunne være en ide at giv folk en 15min periode hvor de ikke ses som mangelende i tilfælde af de står ved kajen.
+        foreach (Booking b in bookingRepo.GetBookings())
+        {
+            if (!b.Boat.IsAtBay && b.EndDate > DateTime.Now)
+            {
+                boatsMissing += b.ToString() + "\r\n";
+            }
+        }
+        return boatsMissing;
+    }
+
+    public int GetAmountMissingBoats()
+    {
+        int amount = 0;
+        // Kunne være en ide at giv folk en 15min periode hvor de ikke ses som mangelende i tilfælde af de står ved kajen.
+        foreach (Booking b in bookingRepo.GetBookings())
+        {
+            if (!b.Boat.IsAtBay && b.EndDate > DateTime.Now)
+            {
+                amount++;
+            }
+        }
+        return amount;
+    }
+
     public void FixedBoat(string sailNr, int id)
     {
         boatRepo.FixedBoat(sailNr, id);

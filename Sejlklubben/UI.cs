@@ -76,13 +76,14 @@ public class UI
         {
             Console.Clear();
             Console.WriteLine("1.Add new boat\r\n" +
-                "2.Remove a boat\r\n" +
-                "3.Get all boats\r\n" +
-                "4.Get boat by id\r\n" +
-                "5.Mark boat as set off\r\n" +
-                "6.Mark boat as returned\r\n" +
-                "7.Maintenence\r\n" +
-                "8. Exit menu");
+            "2.Remove a boat\r\n" +
+            "3.Get all boats\r\n" +
+            "4.Get boat by id\r\n" +
+            "5.Mark boat as set off\r\n" +
+            "6.Mark boat as returned\r\n" +
+            "7.Maintenence\r\n" +
+            "8. Exit menu");
+
 
             if (!int.TryParse(Console.ReadLine(), out int choice))
             {
@@ -296,12 +297,20 @@ public class UI
         while (continueRunning)
         {
             Console.Clear();
+            if (engine.GetAmountMissingBoats() != 0)
+            {
+                Console.WriteLine("!!!= (" + engine.GetAmountMissingBoats() + ") BOATS ARE NOT RETURNED IN TIME =!!!");
+            }
             Console.WriteLine("1.Add new Booking\r\n" +
                 "2.Remove a booking\r\n" +
                 "3.Get all bookings\r\n" +
                 "4.Get booking by id\r\n" +
                 "5.Edit booking\r\n" +
                 "6.Exit menu");
+            if (engine.GetAmountMissingBoats() != 0)
+            {
+                Console.WriteLine("7. See late boats");
+            }
             int.TryParse(Console.ReadLine(), out int choice);
 
             switch (choice)
@@ -331,6 +340,16 @@ public class UI
                     break;
                 case 6:
                     continueRunning = false;
+                    break;
+                case 7:
+                    if (engine.GetAmountMissingBoats() != 0)
+                    {
+                        break;
+                    }
+                    else
+                    {
+                        Console.WriteLine(engine.GetMissingBoats());
+                    }
                     break;
                 default:
                     Console.Clear();

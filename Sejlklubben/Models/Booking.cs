@@ -44,7 +44,7 @@ public class Booking
     {
         _endDate = endDate;
     }
-
+    // Vi har flere metoder end vi bruger? Kunne være gode hvis hvis vi implementerede dem fuldt ud.
     public void SetReturnDate(DateTime returnDate)
     {
         _returnDate = returnDate;
