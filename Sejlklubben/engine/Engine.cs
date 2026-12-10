@@ -122,17 +122,50 @@ public class Engine
         
     }
 
-    public string GetSailableBoats()
+    public string GetBookableBoatsString(DateTime startTime, DateTime endTime)
     {
         if (boatRepo.GetAllSailable().Count() == 0)
         {
-            return "No boats are currently sailable";
+            return "No boats are currently sailable or all boats are reserves for that time";
         }
         else
         {
-            return string.Join("\r\n", boatRepo.GetAllSailable());
+
+            List<Boat> boats = boatRepo.GetAll().ToList();
+            foreach (Booking b in bookingRepo._bookings)
+            {
+                if (!(startTime > b.EndDate && b.Boat.IsSailable()) || !(b.StartDate < endTime && b.Boat.IsSailable()))// hvis tiderne overlapper må den ikke tilbøje båden til listen over både der er tilgængelige
+                {
+                    boats.Remove(b.Boat);
+                }
+            }
+
+            return string.Join("\r\n", boats.ToString());
+
+        }    
+    }
+
+    public bool GetIsBookableBoats(DateTime startTime, DateTime endTime, Boat b)
+    {
+        if (boatRepo.GetAllSailable().Count() == 0 && !(startTime > b.EndDate && b.IsSailable()) || !(b.StartDate < endTime && b.IsSailable()))
+        {
+            return false
         }
-        
+        else
+        {
+
+            List<Boat> boats = boatRepo.GetAll().ToList();
+            foreach (Booking b in bookingRepo._bookings)
+            {
+                if (!(startTime > b.EndDate && b.Boat.IsSailable()) || !(b.StartDate < endTime && b.Boat.IsSailable()))// hvis tiderne overlapper må den ikke tilbøje båden til listen over både der er tilgængelige
+                {
+                    boats.Remove(b.Boat);
+                }
+            }
+
+            return string.Join("\r\n", boats.ToString());
+
+        }
     }
 
     public string GetNonSailableBoats()

@@ -348,6 +348,7 @@ public class UI
                 case 7:
                     Console.WriteLine("What booking should be marked ended?");
                     booking = engine.GetBookingById(GetIdFromUser());
+                    booking.SetReturnDate();
                     booking.Boat.Return();
                     break;
                 case 8:
@@ -399,8 +400,22 @@ public class UI
         }
         DateTime endTime = startTime.AddHours(hours);
         Console.Clear();
+
+
+        Console.WriteLine(engine.GetBookableBoatsString(startTime, endTime));
+
         Console.WriteLine("What boat do you want(sail nr):");
-        Boat boat = engine.GetBoat(Console.ReadLine());
+        bool validBoat = false;
+        Boat boat;
+        while (validBoat == false)
+        {
+             string sailNr = Console.ReadLine();
+            if (engine.)
+        }
+
+
+
+
 
         if (!int.TryParse(Console.ReadLine(), out choice))
         {
