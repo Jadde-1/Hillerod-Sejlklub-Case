@@ -306,10 +306,12 @@ public class UI
                 "3.Get all bookings\r\n" +
                 "4.Get booking by id\r\n" +
                 "5.Edit booking\r\n" +
-                "6.Exit menu");
+                "6.Start booking\r\n" +
+                "7.End Booking\r\n" +
+                "8.Exit menu");
             if (engine.GetAmountMissingBoats() != 0)
             {
-                Console.WriteLine("7. See late boats");
+                Console.WriteLine("9. See late boats");
             }
             int.TryParse(Console.ReadLine(), out int choice);
 
@@ -339,9 +341,19 @@ public class UI
                     EditEvent();
                     break;
                 case 6:
-                    continueRunning = false;
+                    Console.WriteLine("What booking should be marked active?");
+                    Booking booking = engine.GetBookingById(GetIdFromUser());
+                    booking.Boat.SetOff();
                     break;
                 case 7:
+                    Console.WriteLine("What booking should be marked ended?");
+                    booking = engine.GetBookingById(GetIdFromUser());
+                    booking.Boat.Return();
+                    break;
+                case 8:
+                    continueRunning = false;
+                    break;
+                case 9:
                     if (engine.GetAmountMissingBoats() != 0)
                     {
                         break;

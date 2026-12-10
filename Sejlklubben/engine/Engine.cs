@@ -221,9 +221,13 @@ public class Engine
         bookingRepo.RemoveBooking(id);
     }
 
-    public string GetBookingById(int id)
+    public string GetBookingToStringById(int id)
     {
         return string.Join("\r\n", bookingRepo.GetBookingById(id).ToString());
+    }
+    public Booking GetBookingById(int id)
+    {
+        return bookingRepo.GetBookingById(id);
     }
 
     public void SetNewBookingDates(int id, DateTime start, DateTime end)
