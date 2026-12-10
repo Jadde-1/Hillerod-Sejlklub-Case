@@ -314,11 +314,21 @@ public class UI
                 Console.WriteLine("9. See late boats");
             }
             int.TryParse(Console.ReadLine(), out int choice);
-
+            Console.Clear();
             switch (choice)
             {
                 case 1:
-                    AddNewBooking();
+                    try
+                    {
+                        AddNewBooking();
+                    } catch (ArgumentNullException ex)
+                    {
+                        Console.WriteLine(ex.Message);
+                    } catch (Exception ex)
+                    {
+                        Console.WriteLine(ex.StackTrace);
+                    }
+                    
                     break;
                 case 2:
                     try
@@ -335,7 +345,14 @@ public class UI
                     Console.WriteLine(engine.GetBookings());
                     break;
                 case 4: // Add error handeling
-                    Console.WriteLine(engine.GetBookingById(GetIdFromUser()));
+                    try
+                    {
+                        Console.WriteLine(engine.GetBookingById(GetIdFromUser()));
+                    }
+                    catch (ArgumentException ex)
+                    {
+                        Console.WriteLine(ex.Message);
+                    }
                     break;
                 case 5:
                     EditEvent();
@@ -376,6 +393,10 @@ public class UI
     private void AddNewBooking()
     {
         Console.Clear();
+        if (engine.SailableCount() == 0)
+        {
+            throw new Exception("Sorry no boats are available at this time.");
+        }
         Console.WriteLine("Enter id of member");
         if (!int.TryParse(Console.ReadLine(), out int choice))
         {
@@ -402,20 +423,24 @@ public class UI
         Console.Clear();
 
 
-        Console.WriteLine(engine.GetBookableBoatsString(startTime, endTime));
+        Console.WriteLine(engine.GetBookableBoatsString(startTime, endTime)); // Printe alle tilgængelige både ud som ikke har fejl m.m.
 
-        Console.WriteLine("What boat do you want(sail nr):");
-        bool validBoat = false;
+        Console.WriteLine("(If no boats are available write 'Exit')\r\nWhat boat do you want(sail nr):");
         Boat boat;
-        while (validBoat == false)
+        while (true)
         {
-             string sailNr = Console.ReadLine();
-            if (engine.)
+            string sailNr = Console.ReadLine();
+            if (sailNr == "Exit")
+            {
+                Console.WriteLine("Press a key to continue...");
+                return; // Stop a booking process and go back
+            }
+            else if (engine.GetIsBookableBoats(startTime, endTime, sailNr))
+            {
+                boat = engine.GetBoat(sailNr);
+                break;
+            }
         }
-
-
-
-
 
         if (!int.TryParse(Console.ReadLine(), out choice))
         {
@@ -429,7 +454,7 @@ public class UI
         }
         else
         {
-            throw new NullReferenceException();
+            throw new NullReferenceException("One or more items are not filled out correct");
         }
     }
     #endregion

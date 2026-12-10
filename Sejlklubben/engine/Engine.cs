@@ -2,6 +2,7 @@
 using Sejlklubben.Repos;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.Metrics;
 using System.Text;
 using System.Xml.Linq;
 using static Sejlklubben.Models.Boat;
@@ -130,42 +131,44 @@ public class Engine
         }
         else
         {
-
-            List<Boat> boats = boatRepo.GetAll().ToList();
+            // Vi laver en lsite af alle sejlbare både
+            List<Boat> boats = boatRepo.GetAllSailable().ToList();
             foreach (Booking b in bookingRepo._bookings)
             {
-                if (!(startTime > b.EndDate && b.Boat.IsSailable()) || !(b.StartDate < endTime && b.Boat.IsSailable()))// hvis tiderne overlapper må den ikke tilbøje båden til listen over både der er tilgængelige
+                if ((startTime <= b.EndDate) && (endTime >= b.StartDate))// hvis tiderne overlapper må den ikke tilbøje båden til listen over både der er tilgængelige
                 {
                     boats.Remove(b.Boat);
                 }
             }
 
-            return string.Join("\r\n", boats.ToString());
+            return string.Join("\r\n", boats);
 
         }    
     }
 
-    public bool GetIsBookableBoats(DateTime startTime, DateTime endTime, Boat b)
-    {
-        if (boatRepo.GetAllSailable().Count() == 0 && !(startTime > b.EndDate && b.IsSailable()) || !(b.StartDate < endTime && b.IsSailable()))
-        {
-            return false
-        }
-        else
-        {
 
-            List<Boat> boats = boatRepo.GetAll().ToList();
-            foreach (Booking b in bookingRepo._bookings)
+
+    public bool GetIsBookableBoats(DateTime startTime, DateTime endTime, string sailNr)
+    {
+        if (string.IsNullOrEmpty(sailNr))
+        {
+            throw new ArgumentNullException("Sailnr can not be empty");
+        } else
+        {
+            if (!GetBoat(sailNr).IsSailable())
             {
-                if (!(startTime > b.EndDate && b.Boat.IsSailable()) || !(b.StartDate < endTime && b.Boat.IsSailable()))// hvis tiderne overlapper må den ikke tilbøje båden til listen over både der er tilgængelige
+                return false;
+            }
+            foreach (Booking b in bookingRepo._bookings)
+            { // Burde slå fejl hvis der er en booking med samme/overlappende tid hvor det er samme båd men eller ikke og så returnere true.
+                if ((startTime <= b.EndDate) && (endTime >= b.StartDate))
                 {
-                    boats.Remove(b.Boat);
+                    return false;
                 }
             }
-
-            return string.Join("\r\n", boats.ToString());
-
         }
+
+        return true;
     }
 
     public string GetNonSailableBoats()
@@ -191,6 +194,11 @@ public class Engine
             }
         }
         return boatsMissing;
+    }
+
+    public int SailableCount()
+    {
+        return boatRepo.GetAllSailable().Count();
     }
 
     public int GetAmountMissingBoats()
