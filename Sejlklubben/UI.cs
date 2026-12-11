@@ -165,7 +165,8 @@ public class UI
                 case 6:
                     try
                     {
-                        engine.ReturnBoat(Console.ReadLine());
+                        Console.WriteLine("Please write ID of booking related to boat");
+                        engine.ReturnBoat(Console.ReadLine(),GetIdFromUser());
                     }
                     catch (ArgumentException ex)
                     {
