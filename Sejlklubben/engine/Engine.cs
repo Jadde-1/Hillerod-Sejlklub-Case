@@ -204,10 +204,11 @@ public class Engine
     public int GetAmountMissingBoats()
     {
         int amount = 0;
-        // Kunne være en ide at giv folk en 15min periode hvor de ikke ses som mangelende i tilfælde af de står ved kajen.
+        TimeSpan time = TimeSpan.Zero;
         foreach (Booking b in bookingRepo.GetBookings())
         {
-            if (!b.Boat.IsAtBay && b.EndDate > DateTime.Now)
+            time = b.EndDate - DateTime.Now;
+            if (!b.Boat.IsAtBay && time.Minutes > 15)
             {
                 amount++;
             }
@@ -240,9 +241,10 @@ public class Engine
         boatRepo.SetOffBoat(sailNr);
     }
 
-    public void ReturnBoat(string sailNr)
+    public void ReturnBoat(string sailNr, int id)
     {
         boatRepo.ReturnBoat(sailNr);
+        bookingRepo.MarkReturnDate(id);
     }
 
     //Booking Methods

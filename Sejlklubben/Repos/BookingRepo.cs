@@ -85,6 +85,19 @@ public class BookingRepo
         }
     }
 
+    public void MarkReturnDate(int id)
+    {
+        Booking booking = _bookings.FirstOrDefault(x => x.Id == id);
+        if (booking != null)
+        {
+            booking.SetReturnDate();
+        }
+        else
+        {
+            throw new ArgumentException("Booking is not in repo");
+        }
+    }
+
     public override string ToString()
     {
         return string.Join("\r\n", _bookings);
