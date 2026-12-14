@@ -44,7 +44,51 @@ namespace UnitTest
 
         }
 
+        [Fact]
 
+        public void NewRepair_AddNewRepairToMaintenenceLog_CountOne()
+        {
+            Boat boat = new Boat("DAK1234", "Åse", "V12 Yammaha", 50, 2005, Boat.BoatType.Yacht);
+
+            boat.NewRepair("Real good error");
+
+            if (boat.GetMaintenenceLog().Count > 0)
+            {
+                Assert.True(true, "Atlest one in repo");
+            } else
+            {
+                Assert.False(true, "No repair was added to repo");
+            } 
+        }
+
+        [Fact]
+
+        public void Fixed_FixARepair_ReturnTrue()
+        {
+            Boat boat = new Boat("DAK1234", "Åse", "V12 Yammaha", 50, 2005, Boat.BoatType.Yacht);
+
+            boat.NewRepair("Real good error");
+            boat.Fixed(boat.GetMaintenenceLog()[0].Id);
+
+            if (boat.GetMaintenenceLog()[0].IsFixed == true)
+            {
+                Assert.True(true, "Repair was fixed");
+            }
+            else
+            {
+                Assert.False(true, "Repair was not fixed");
+            }
+        }
+
+        [Fact]
+        public void Fixed_FailToFixARepair_ThrowArgumentOutOfRangeException()
+        {
+            Boat boat = new Boat("DAK1234", "Åse", "V12 Yammaha", 50, 2005, Boat.BoatType.Yacht);
+
+            boat.NewRepair("Real good error");
+
+            Assert.Throws<ArgumentOutOfRangeException>(() => boat.Fixed(13));
+        }
 
 
     }
