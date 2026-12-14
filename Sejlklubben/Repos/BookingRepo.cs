@@ -67,13 +67,13 @@ public class BookingRepo
     public void SetNewDates(int id, DateTime start, DateTime end)
     {
         Booking booking = _bookings.FirstOrDefault(x => x.Id == id);
-        TimeSpan time = end-start;
+        //TimeSpan time = end-start;
         if (booking != null)
         {
-            if(time.Hours > 0)
+            if(end > start )
             {
-                booking.SetEndDate(end);
                 booking.SetStartDate(start);
+                booking.SetEndDate(end); 
             } else
             {
                 throw new ArgumentOutOfRangeException("Start and end date are too close");
