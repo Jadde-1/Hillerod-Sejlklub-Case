@@ -30,6 +30,67 @@ namespace UnitTest
             Assert.True(boat.IsSailable());
         }
 
+        [Fact]
+
+        public void AddBoat_AddingSameBoatTwice_ThrowArgumentException()
+        {
+            BoatRepo repo = new BoatRepo();
+
+            Boat boat = new Boat("DAK1234", "Åse", "V12 Yammaha", 50, 2005, Boat.BoatType.Yacht);
+
+            repo.AddNewBoat(boat);
+
+            Assert.Throws<ArgumentException>(() => repo.AddNewBoat(boat));
+
+        }
+
+        [Fact]
+
+        public void NewRepair_AddNewRepairToMaintenenceLog_CountOne()
+        {
+            Boat boat = new Boat("DAK1234", "Åse", "V12 Yammaha", 50, 2005, Boat.BoatType.Yacht);
+
+            boat.NewRepair("Real good error");
+
+            if (boat.GetMaintenenceLog().Count > 0)
+            {
+                Assert.True(true, "Atlest one in repo");
+            } else
+            {
+                Assert.False(true, "No repair was added to repo");
+            } 
+        }
+
+        [Fact]
+
+        public void Fixed_FixARepair_ReturnTrue()
+        {
+            Boat boat = new Boat("DAK1234", "Åse", "V12 Yammaha", 50, 2005, Boat.BoatType.Yacht);
+
+            boat.NewRepair("Real good error");
+            boat.Fixed(boat.GetMaintenenceLog()[0].Id);
+
+            if (boat.GetMaintenenceLog()[0].IsFixed == true)
+            {
+                Assert.True(true, "Repair was fixed");
+            }
+            else
+            {
+                Assert.False(true, "Repair was not fixed");
+            }
+        }
+
+        [Fact]
+        public void Fixed_FailToFixARepair_ThrowArgumentOutOfRangeException()
+        {
+            Boat boat = new Boat("DAK1234", "Åse", "V12 Yammaha", 50, 2005, Boat.BoatType.Yacht);
+
+            boat.NewRepair("Real good error");
+
+            Assert.Throws<ArgumentOutOfRangeException>(() => boat.Fixed(13));
+        }
+
+
     }
 
 
@@ -122,7 +183,52 @@ namespace UnitTest
         }
 
     }
+
+
+    public class MemberTests
+    {
+        [Theory]
+        [InlineData("aa.a@dk")]
+        [InlineData("aa@a.dk")]
+        [InlineData("aa@aa.k")]
+        [InlineData("aa@a.dk")]
+        [InlineData("a@aa.dk")]
+
+        public void Email_CreateEmail_ThrowArgumentException(string email)
+        {
+            Assert.Throws<ArgumentException>(() => new Member("Barbara0", email, "12345678", Member.Type.Passenger));
+        }
+
+        [Theory]
+        [InlineData("aa.aa@aa.dk")]
+        [InlineData("aa@aa.dk")]
+        [InlineData("sgio.hsgnæst.rbgsbohaa@aodbænbdjn.bdnjbgba.kojidfgnbnbgggbfnj")]
+        [InlineData("a a@aa.dk")]
+        [InlineData("aa@a                a.dk")]
+        [InlineData("a a @ a a . d k")]
+
+        public void Email_CreateEmail_DontThrowArgumentException(string email)
+        {
+            try
+            {
+                new Member("Barbara", email, "12345678", Member.Type.Passenger);
+            }
+            catch (ArgumentException ex)
+            {
+                Assert.Fail("Oh no we got an error boooh: " + ex.Message);
+            }
+
+            catch (Exception ex)
+            {
+                Assert.Fail("I dont evean wanna know how this happend");
+            }
+        }
+    }
+
+   
 }
+
+
 
 
 //Oprette og administrere medlemmer, både og forskellige begivenheder i klubben
