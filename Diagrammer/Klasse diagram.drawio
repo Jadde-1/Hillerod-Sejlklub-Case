@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net" agent="5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.212 Safari/537.36">
   <diagram id="6133507b-19e7-1e82-6fc7-422aa6c4b21f" name="Page-1">
-    <mxGraphModel dx="1423" dy="-735" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="850" background="none" math="0" shadow="0">
+    <mxGraphModel dx="1428" dy="-732" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="850" background="none" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -131,7 +131,7 @@
           <mxGeometry height="82" width="160" y="58" as="geometry" />
         </mxCell>
         <mxCell id="sED9gP9NAlhkeoNdH5sQ-204" parent="1" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeLast=0;collapsible=1;marginBottom=0;swimlaneFillColor=#ffffff;rounded=0;shadow=0;comic=0;labelBackgroundColor=none;strokeWidth=1;fillColor=none;fontFamily=Verdana;fontSize=12" value="BookingRepo" vertex="1">
-          <mxGeometry height="178" width="240" x="597" y="1876.6" as="geometry" />
+          <mxGeometry height="188" width="240" x="597" y="1876.6" as="geometry" />
         </mxCell>
         <mxCell id="sED9gP9NAlhkeoNdH5sQ-205" parent="sED9gP9NAlhkeoNdH5sQ-204" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;whiteSpace=wrap;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="-_booking:List&amp;lt;Booking&amp;gt;" vertex="1">
           <mxGeometry height="33" width="240" y="26" as="geometry" />
@@ -139,8 +139,8 @@
         <mxCell id="sED9gP9NAlhkeoNdH5sQ-206" parent="sED9gP9NAlhkeoNdH5sQ-204" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;labelPerimeter=1;" value="" vertex="1">
           <mxGeometry height="8" width="240" y="59" as="geometry" />
         </mxCell>
-        <mxCell id="sED9gP9NAlhkeoNdH5sQ-207" parent="sED9gP9NAlhkeoNdH5sQ-204" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;whiteSpace=wrap;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="&lt;div&gt;+GetBookings():List&amp;lt;Booking&amp;gt;&lt;/div&gt;&lt;div&gt;+AddNewBooking(Booking):void&lt;/div&gt;&lt;div&gt;+RemoveBooking(int):void&lt;/div&gt;&lt;div&gt;+EditBookingBoat(int,Boat):void&lt;/div&gt;&lt;div&gt;+GetBookingById(int):Booking&lt;/div&gt;&lt;div&gt;+SetNewDates(int,DateTime,DateTime):void&lt;/div&gt;&lt;div&gt;+ToString():string&lt;/div&gt;" vertex="1">
-          <mxGeometry height="111" width="240" y="67" as="geometry" />
+        <mxCell id="sED9gP9NAlhkeoNdH5sQ-207" parent="sED9gP9NAlhkeoNdH5sQ-204" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;whiteSpace=wrap;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="&lt;div&gt;+GetBookings():List&amp;lt;Booking&amp;gt;&lt;/div&gt;&lt;div&gt;+AddNewBooking(Booking):void&lt;/div&gt;&lt;div&gt;+RemoveBooking(int):void&lt;/div&gt;&lt;div&gt;+EditBookingBoat(int,Boat):void&lt;/div&gt;&lt;div&gt;+GetBookingById(int):Booking&lt;/div&gt;&lt;div&gt;+SetNewDates(int,DateTime,DateTime):void&lt;/div&gt;&lt;div&gt;+MarkReturnDate(int):void&lt;/div&gt;&lt;div&gt;+ToString():string&lt;/div&gt;" vertex="1">
+          <mxGeometry height="121" width="240" y="67" as="geometry" />
         </mxCell>
         <mxCell id="sED9gP9NAlhkeoNdH5sQ-208" parent="1" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeLast=0;collapsible=1;marginBottom=0;swimlaneFillColor=#ffffff;rounded=0;shadow=0;comic=0;labelBackgroundColor=none;strokeWidth=1;fillColor=none;fontFamily=Verdana;fontSize=12" value="Booking" vertex="1">
           <mxGeometry height="250.06" width="180" x="626.63" y="2116.6" as="geometry" />
