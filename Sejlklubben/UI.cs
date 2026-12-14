@@ -443,11 +443,7 @@ public class UI
             }
         }
 
-        if (!int.TryParse(Console.ReadLine(), out choice))
-        {
-            Console.WriteLine("Please write a number.");
-            Console.ReadKey();
-        }
+        
 
         if (member != null && startTime > DateTime.Now && endTime > startTime && boat != null)
         {
