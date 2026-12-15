@@ -25,7 +25,7 @@ namespace UnitTest
 
             Assert.False(boat.IsSailable());
 
-            boat.Fixed(repair.Id);
+            boat.Fix(repair.Id);
 
             Assert.True(boat.IsSailable());
         }
@@ -68,7 +68,7 @@ namespace UnitTest
             Boat boat = new Boat("DAK1234", "Åse", "V12 Yammaha", 50, 2005, Boat.BoatType.Yacht);
 
             boat.NewRepair("Real good error");
-            boat.Fixed(boat.GetMaintenenceLog()[0].Id);
+            boat.Fix(boat.GetMaintenenceLog()[0].Id);
 
             if (boat.GetMaintenenceLog()[0].IsFixed == true)
             {
@@ -87,7 +87,7 @@ namespace UnitTest
 
             boat.NewRepair("Real good error");
 
-            Assert.Throws<ArgumentOutOfRangeException>(() => boat.Fixed(13));
+            Assert.Throws<ArgumentOutOfRangeException>(() => boat.Fix(13));
         }
 
 
