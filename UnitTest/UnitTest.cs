@@ -150,7 +150,7 @@ namespace UnitTest
 
 
         [Fact]
-        public void GetBookingById_InRepo_ReturnsUser()
+        public void GetBookingById_InRepo_ReturnsBooking()
         {
             BookingRepo repo = new BookingRepo();
 
