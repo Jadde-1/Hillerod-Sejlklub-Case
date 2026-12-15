@@ -11,8 +11,7 @@ public class UI
     private Engine engine = new Engine();
     int _intChoice;
     string _stringChoice = "";
-    bool continueRunning = true;
-    bool subContinueRunning = true;
+
 
     #region Stat menu
     public void Run()
@@ -20,8 +19,6 @@ public class UI
         SetUpFile setUp = new SetUpFile(engine);
         while (true)
         {
-            subContinueRunning = true;
-            continueRunning = true;
             Console.Clear();
             Console.WriteLine("== Menu ==");
             Console.WriteLine("1.Member data\r\n" +
@@ -72,7 +69,7 @@ public class UI
     #region Boat menu
     private void BoatMenu()
     {
-        while (continueRunning)
+        while (true)
         {
             Console.Clear();
             Console.WriteLine("1.Add new boat\r\n" +
@@ -177,8 +174,8 @@ public class UI
                     BoatIssues();
                     break;
                 case 8:
-                    continueRunning = false;
-                    break;
+                    return;
+                   
                 default:
                     Console.Clear();
                     Console.WriteLine("Not a choice yet.");
@@ -245,7 +242,7 @@ public class UI
 
     private void BoatIssues()
     {
-        while (subContinueRunning)
+        while (true)
         {
             Console.Clear();
             Console.WriteLine("== Boat menu ==\r\n");
@@ -291,8 +288,7 @@ public class UI
                     engine.FixedBoat(sailNr, engine.GetAllRepairsCount(sailNr));
                     break;
                 case 7:
-                    subContinueRunning = false;
-                    break;
+                    return;
                 default:
                     break;
             }
@@ -303,7 +299,7 @@ public class UI
     #region Booking menu
     private void BookingMenu()
     {
-        while (continueRunning)
+        while (true)
         {
             Console.Clear();
             if (engine.GetAmountMissingBoats() != 0)
@@ -378,8 +374,7 @@ public class UI
                     booking.Boat.ReturnToBay();
                     break;
                 case 8:
-                    continueRunning = false;
-                    break;
+                    return;
                 case 9:
                     if (engine.GetAmountMissingBoats() != 0)
                     {
@@ -467,7 +462,7 @@ public class UI
     #region Event menu
     private void EventMenu()
     {
-        while (continueRunning)
+        while (true)
         {
             Console.Clear();
             Console.WriteLine("1.Add new event\r\n" +
@@ -497,8 +492,7 @@ public class UI
                     EditEvent();
                     break;
                 case 6:
-                    continueRunning = false;
-                    break;
+                    return;
                 default:
                     Console.Clear();
                     Console.WriteLine("Not a choice yet.");
@@ -624,7 +618,7 @@ public class UI
     #region Member Menu
     private void MemberMenu()
     {
-        while (continueRunning)
+        while (true)
         {
             Console.Clear();
             Console.WriteLine("1.Add new member\r\n" +
@@ -654,8 +648,7 @@ public class UI
                     EditMember();
                     break;
                 case 6:
-                    continueRunning = false;
-                    break;
+                    return;
                 default:
                     Console.Clear();
                     Console.WriteLine("Not a choice yet.");
@@ -670,7 +663,7 @@ public class UI
     {
         try
         {
-            while (subContinueRunning)
+            while (true)
             {
                 Console.Clear();
                 Member memberChoice;
@@ -699,8 +692,7 @@ public class UI
                         // memberChoice.ChangePassword(currentPAssword, newPassWord);
                         break;
                     case 5:
-                        subContinueRunning = false;
-                        break;
+                        return;
                     default:
                         Console.WriteLine("Not a valid choice.");
                         break;
@@ -780,7 +772,7 @@ public class UI
 
     private void PostMenu()
     {
-        while (continueRunning)
+        while (true)
         {
             Console.Clear();
             Console.WriteLine("\n--- POST MENU ---");
@@ -811,8 +803,7 @@ public class UI
                     break;
 
                 case "5":
-                    continueRunning = false;
-                    break;
+                    return;
                 default:
                     Console.WriteLine("Invalid choice!.");
                     break;
