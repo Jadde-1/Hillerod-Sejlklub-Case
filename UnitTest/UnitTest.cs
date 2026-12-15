@@ -158,24 +158,7 @@ namespace UnitTest
 
             // Not Adding it to the repo but still making it
             repo.AddNewBooking(booking);
-            bool found = false;
-            foreach (Booking b in repo.GetBookings())
-            {
-                if (b == booking)
-                {
-                    found = true;
-                    break;
-                }
-            }
-
-            if (found)
-            {
-                Assert.True(true, "Not found in repo");
-            }
-            else
-            {
-                Assert.False(true, "Found in repo");
-            }
+            Assert.True(repo.GetBookingById(booking.Id) == booking, "Booking was not found");
         }
 
     }
