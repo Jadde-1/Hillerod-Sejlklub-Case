@@ -77,7 +77,7 @@ public class Boat
         }
     }
 
-    public void Return()
+    public void ReturnToBay()
     {
         _isAtBay = true;
     }

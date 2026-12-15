@@ -367,7 +367,7 @@ public class UI
                     Console.WriteLine("What booking should be marked ended?");
                     booking = engine.GetBookingById(GetIdFromUser());
                     booking.SetReturnDate();
-                    booking.Boat.Return();
+                    booking.Boat.ReturnToBay();
                     break;
                 case 8:
                     continueRunning = false;
