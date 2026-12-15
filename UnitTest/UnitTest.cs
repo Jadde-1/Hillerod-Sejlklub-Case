@@ -109,8 +109,6 @@ namespace UnitTest
 
             Assert.Throws<ArgumentOutOfRangeException>(() => boat.Fix(-1));
         }
-
-
     }
 
 
@@ -221,19 +219,5 @@ namespace UnitTest
                 Assert.Fail("I dont evean wanna know how this happend");
             }
         }
-    }
-
-   
+    }   
 }
-
-
-
-
-//Oprette og administrere medlemmer, både og forskellige begivenheder i klubben
-//ændre medlemmer og deres data stuff
-//Book en båd og angi tid
-//Skal kunne se hvilke både der er ude på vandet
-//
-
-
-
