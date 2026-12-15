@@ -90,14 +90,6 @@ namespace UnitTest
 
             Assert.True(boat.GetMaintenenceLog()[0].IsFixed, "Repair was not fixed");
 
-            //if (boat.GetMaintenenceLog()[0].IsFixed == true)
-            //{
-            //    Assert.True(true, "Repair was fixed");
-            //}
-            //else
-            //{
-            //    Assert.False(true, "");
-            //}
         }
 
         [Fact]
