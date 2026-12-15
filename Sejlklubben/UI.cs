@@ -175,7 +175,6 @@ public class UI
                     break;
                 case 8:
                     return;
-                   
                 default:
                     Console.Clear();
                     Console.WriteLine("Not a choice yet.");
@@ -285,7 +284,7 @@ public class UI
                     sailNr = Console.ReadLine();
                     Console.WriteLine("Plaese enter a description for error/issue:");
                     engine.AddNewRepair(sailNr, Console.ReadLine());
-                    engine.FixedBoat(sailNr, engine.GetAllRepairsCount(sailNr));
+                    engine.FixedBoat(sailNr, engine.GetAllRepairsCount(sailNr)-1);
                     break;
                 case 7:
                     return;

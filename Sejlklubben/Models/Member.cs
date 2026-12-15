@@ -46,6 +46,9 @@ public class Member
     // Getters
 
     public int Id { get { return _id; } }
+    public string Email { get { return _email; } }
+    public string Phone { get { return _number; } }
+
 
 
     // Edit ----

@@ -26,6 +26,16 @@ public class Engine
     {
         if (!string.IsNullOrEmpty(name) && !string.IsNullOrEmpty(email) && !string.IsNullOrEmpty(number))
         {
+            foreach (Member m in memberRepo.GetAll())
+            {
+                if (m.Email == name.Trim())
+                {
+                    throw new ArgumentException("You can not use an already used email: "+ email.Trim());
+                } else if (m.Phone == number.Trim())
+                {
+                    throw new ArgumentException("You can not use an already used phone number: " + number.Trim());
+                }
+            }
             memberRepo.AddNewMember(new Member(name, email, number, type));
         }
         else
@@ -224,7 +234,7 @@ public class Engine
 
     public int GetAllRepairsCount(string sailNr)
     {
-        return GetAllRepairsCount(sailNr);
+        return boatRepo.GetAllRepairsCount(sailNr);
     }
 
     public string GetAllRepairs(string SailNr)
