@@ -21,9 +21,27 @@ namespace UnitTest
             Assert.True(boat.IsSailable());
 
             boat.NewRepair("Motor skal efterses");
-            Repair repair = Assert.Single(boat.GetMaintenenceLog());
+            Repair repair = boat.GetMaintenenceLog()[0];
 
             Assert.False(boat.IsSailable());
+
+        }
+
+        [Fact]
+        public void IsSailable_ReturnsTrueAfterRepairIsFixed()
+        {
+            Boat boat = new Boat(
+                "DK123",
+                "Havblik",
+                "Yamaha",
+                6,
+                2020,
+                Boat.BoatType.Sailboat);
+
+            Assert.True(boat.IsSailable());
+
+            boat.NewRepair("Motor skal efterses");
+            Repair repair = boat.GetMaintenenceLog()[0];
 
             boat.Fix(repair.Id);
 
@@ -52,7 +70,7 @@ namespace UnitTest
 
             boat.NewRepair("Real good error");
 
-            if (boat.GetMaintenenceLog().Count > 0)
+            if (boat.GetMaintenenceLog().Count == 1)
             {
                 Assert.True(true, "Atlest one in repo");
             } else
@@ -70,24 +88,26 @@ namespace UnitTest
             boat.NewRepair("Real good error");
             boat.Fix(boat.GetMaintenenceLog()[0].Id);
 
-            if (boat.GetMaintenenceLog()[0].IsFixed == true)
-            {
-                Assert.True(true, "Repair was fixed");
-            }
-            else
-            {
-                Assert.False(true, "Repair was not fixed");
-            }
+            Assert.True(boat.GetMaintenenceLog()[0].IsFixed, "Repair was not fixed");
+
+            //if (boat.GetMaintenenceLog()[0].IsFixed == true)
+            //{
+            //    Assert.True(true, "Repair was fixed");
+            //}
+            //else
+            //{
+            //    Assert.False(true, "");
+            //}
         }
 
         [Fact]
-        public void Fixed_FailToFixARepair_ThrowArgumentOutOfRangeException()
+        public void Fixed_TryToFixNonExistantRepair_ThrowArgumentOutOfRangeException()
         {
             Boat boat = new Boat("DAK1234", "Åse", "V12 Yammaha", 50, 2005, Boat.BoatType.Yacht);
 
             boat.NewRepair("Real good error");
 
-            Assert.Throws<ArgumentOutOfRangeException>(() => boat.Fix(13));
+            Assert.Throws<ArgumentOutOfRangeException>(() => boat.Fix(-1));
         }
 
 
@@ -123,29 +143,7 @@ namespace UnitTest
         {
             BookingRepo repo = new BookingRepo();
 
-            Booking booking = new Booking(
-                new Member("bob", "bobi@mail.com", "12345678", Member.Type.Owner),
-                new DateTime(2026, 4, 10, 10, 0, 0),
-                new DateTime(2026, 4, 10, 14, 0, 0),
-                new Boat("DKK1234", "Mary", "Yamaha", 4, 2014, Boat.BoatType.Sailboat));
-
-            bool found = false;
-            foreach(Booking b in repo.GetBookings())
-            {
-                if (b == booking)
-                {
-                    found = true;
-                    break;
-                }
-            }
-
-            if (!found)
-            {
-                Assert.True(true, "Not found in repo");
-            } else
-            {
-                Assert.False(true, "Found in repo");
-            }
+            Assert.Throws<ArgumentException>(() => repo.GetBookingById(-1));
         }
 
 

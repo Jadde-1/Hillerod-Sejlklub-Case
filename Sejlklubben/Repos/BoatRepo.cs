@@ -139,7 +139,7 @@ public class BoatRepo
         Boat boat = _boats.FirstOrDefault(x => x.SailNumber == sailNr);
         if (boat != null)
         {
-            boat.Return();
+            boat.ReturnToBay();
         }
         else { throw new ArgumentException("Boat is not in repo"); }
     }
