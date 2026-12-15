@@ -7,7 +7,7 @@ namespace Sejlklubben.Models;
 
 public class Member
 {
-    public static int ID = 0;
+    private static int id = 0;
     private int _id;
     private string _name = "";
     private string _passwordHash = "";
@@ -35,7 +35,7 @@ public class Member
             throw new ArgumentException("Invalid phone number: ", number);
         }
 
-        _id = ID++;
+        _id = id++;
         _name = name;
         _email = RemoveSpacesMail(email);
         _number = RemoveSpacesNum(number);
