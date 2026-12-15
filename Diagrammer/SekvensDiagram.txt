@@ -9,6 +9,7 @@ Program->Ui:New <Create>
 Ui -> Engine:New <Create>
 Engine -> MemberRepo: New <Create>
 
+Ui->Bob: Print menu to user
 alt Add Member
 Bob->Ui: Indput data(string,string,string)
 Ui->Engine: AddNewMember(string,string,string)
