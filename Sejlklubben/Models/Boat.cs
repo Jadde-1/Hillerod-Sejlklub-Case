@@ -65,7 +65,7 @@ public class Boat
         return new List<Repair>(_maintenenceLog);
     }
 
-    public void Fixed(int id)
+    public void Fix(int id)
     {
         Repair repair = _maintenenceLog.FirstOrDefault(x => x.Id == id);
         if (repair != null)
