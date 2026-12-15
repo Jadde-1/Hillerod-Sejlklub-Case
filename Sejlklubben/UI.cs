@@ -255,7 +255,8 @@ public class UI
                 "3.List unfinished issues for a boat\n" +
                 "4.List all issues ever for a boat\n" +
                 "5.List all boat with unfinished issues\n" +
-                "6.Exit menu");
+                "6.Log Maintenence(Still Sailable)\n" +
+                "7.Exit menu");
             int.TryParse(Console.ReadLine(), out int choice);
             switch (choice)
             {
@@ -283,6 +284,13 @@ public class UI
                     engine.GetNonSailableBoats();
                     break;
                 case 6:
+                    Console.WriteLine("To list all issues with boat enter sail nr.");
+                    sailNr = Console.ReadLine();
+                    Console.WriteLine("Plaese enter a description for error/issue:");
+                    engine.AddNewRepair(sailNr, Console.ReadLine());
+                    engine.FixedBoat(sailNr, engine.GetAllRepairsCount(sailNr));
+                    break;
+                case 7:
                     subContinueRunning = false;
                     break;
                 default:

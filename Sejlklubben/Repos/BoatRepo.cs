@@ -58,6 +58,11 @@ public class BoatRepo
         else { throw new ArgumentException("Boat is not in repo"); }
     }
 
+    public int GetAllRepairsCount(string SailNr)
+    {
+        return _boats.FirstOrDefault(x => x.SailNumber == SailNr).GetMaintenenceLog().Count;
+    }
+
     public List<Repair> GetAllRepairs(string SailNr)
     {
         Boat boat = _boats.FirstOrDefault(x => x.SailNumber == SailNr);

@@ -222,6 +222,11 @@ public class Engine
         boatRepo.FixedBoat(sailNr, id);
     }
 
+    public int GetAllRepairsCount(string sailNr)
+    {
+        return GetAllRepairsCount(sailNr);
+    }
+
     public string GetAllRepairs(string SailNr)
     {
         return string.Join("", boatRepo.GetAllRepairs(SailNr).ToString());
